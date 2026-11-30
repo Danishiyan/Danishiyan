@@ -19,11 +19,12 @@ with monitoring and model versioning.
 | [Eco Bin](https://github.com/Danishiyan/eco-bin-smart-waste-segregation) (team of 6) | Arduino bin that sorts metal, wet and dry waste with sensors, a stepper motor and a servo. I co-wrote the sensor and sorting code. | Arduino, C++ |
 
 ## Certifications
-<a href="https://catalog-education.oracle.com/pls/certview/sharebadge?id=468F8DE7A1234359E05552E84DFB21A9AFF3ED5EBB6DB5D6CD6830CDB309239B"><img src="assets/oci-ai-foundations-associate-badge.jpg" alt="Oracle Cloud Infrastructure Certified AI Foundations Associate badge" width="200"></a>
 <a href="https://catalog-education.oracle.com/pls/certview/sharebadge?id=2D375EC53200F77E4187BF4B2472013226831B6AC0383752EAA716AFC565AE6E"><img src="assets/oci-foundations-associate-badge.jpg" alt="Oracle Cloud Infrastructure Certified Foundations Associate badge" width="200"></a>
+<a href="https://catalog-education.oracle.com/pls/certview/sharebadge?id=468F8DE7A1234359E05552E84DFB21A9AFF3ED5EBB6DB5D6CD6830CDB309239B"><img src="assets/oci-ai-foundations-associate-badge.jpg" alt="Oracle Cloud Infrastructure Certified AI Foundations Associate badge" width="200"></a>
 
 - **Oracle Cloud Infrastructure Certified Foundations Associate**, Oracle, Nov 2026 ([verify](https://catalog-education.oracle.com/pls/certview/sharebadge?id=2D375EC53200F77E4187BF4B2472013226831B6AC0383752EAA716AFC565AE6E))
 - **Oracle Cloud Infrastructure Certified AI Foundations Associate**, Oracle, Nov 2026 ([verify](https://catalog-education.oracle.com/pls/certview/sharebadge?id=468F8DE7A1234359E05552E84DFB21A9AFF3ED5EBB6DB5D6CD6830CDB309239B))
+- **Intro to SQL**, Kaggle, Nov 2026 ([verify](https://www.kaggle.com/learn/certification/danishiyangj/intro-to-sql))
 
 ## Tools
 Python · scikit-learn · pandas · NumPy · Matplotlib · FastAPI · Docker · MLflow · pytest · GitHub Actions · Render · Java · Spring Boot · SQL · Git · Oracle Cloud (OCI)

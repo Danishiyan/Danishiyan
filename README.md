@@ -6,7 +6,7 @@ Looking for an AI/ML or Cloud AI internship.
 
 ## Now
 Finishing **dengue-early-warning** ([live](https://dengue-early-warning-lwgf.onrender.com/) · [API docs](https://dengue-early-warning-lwgf.onrender.com/docs)):
-v1.7.0 retrains and redeploys itself when the Ministry of Health publishes new data. Next: project notes and interview prep.
+v1.7.0 retrains and redeploys itself when the Ministry of Health publishes new data. 
 
 ## Projects
 | Project | What it does | Tech |

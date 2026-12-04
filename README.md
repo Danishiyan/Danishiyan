@@ -5,16 +5,15 @@ I'm studying for a **BSc (Hons) in Information Technology Specialising in Artifi
 Looking for an AI/ML or Cloud AI internship.
 
 ## Now
-Improving **dengue-early-warning** ([live](https://dengue-early-warning-lwgf.onrender.com/) · [API docs](https://dengue-early-warning-lwgf.onrender.com/docs)): data freshness
-and provenance, stronger baselines, then prediction intervals and outbreak alerts. Next: a cloud LLM/RAG project
-with monitoring and model versioning.
+Finishing **dengue-early-warning** ([live](https://dengue-early-warning-lwgf.onrender.com/) · [API docs](https://dengue-early-warning-lwgf.onrender.com/docs)):
+v1.7.0 retrains and redeploys itself when the Ministry of Health publishes new data. Next: project notes and interview prep.
 
 ## Projects
 | Project | What it does | Tech |
 |---|---|---|
-| [dengue-early-warning](https://github.com/Danishiyan/dengue-early-warning) · [**Live demo**](https://dengue-early-warning-lwgf.onrender.com/) · [API docs](https://dengue-early-warning-lwgf.onrender.com/docs) | Forecasts weekly dengue cases **1, 2 and 4 weeks ahead** for 26 Sri Lankan health areas. Gradient boosting has 6.5% / 6.0% / 10.1% lower error than current-week persistence (time-series CV 2021–2025; better in 22 of 26 areas in 2025). Found and fixed a cross-validation leak; a pre-registered weather test was not adopted. FastAPI + Docker, CI with a reproducible results job, live on Render. | Python, scikit-learn, FastAPI, Docker, MLflow, GitHub Actions, Render |
+| [dengue-early-warning](https://github.com/Danishiyan/dengue-early-warning) · [**Live demo**](https://dengue-early-warning-lwgf.onrender.com/) · [API docs](https://dengue-early-warning-lwgf.onrender.com/docs) | Forecasts weekly dengue cases **1, 2 and 4 weeks ahead** for 26 Sri Lankan health areas, with a live map dashboard. 6.5% / 6.0% / 12.1% lower error than persistence (time-series CV 2021–2025). Retrains and redeploys itself when new data is published; tested, containerised, CI, live on Render. | Python, scikit-learn, FastAPI, Docker, MLflow, GitHub Actions, Render |
 | [letter-recognition-ml](https://github.com/Danishiyan/letter-recognition-ml) | Recognises the 26 capital letters from 16 shape features. Compared 7 models; best was an SVM with 97.3% test accuracy. | Python, scikit-learn, pandas |
-| [Ceylon Trails](https://github.com/Danishiyan/ceylon-trails-safari-management) (team of 6) | Safari trip management system. I built the package catalogue and booking backend, using the Observer pattern for cancellations. | Java, Spring Boot, SQL Server, React |
+| [Ceylon Trails](https://github.com/Danishiyan/ceylon-trails-safari-management) · [**Live demo**](https://ceylon-trails.onrender.com/) (team of 6) | Safari trip management system. I built the package catalogue and booking backend, using the Observer pattern for cancellations. | Java, Spring Boot, SQL Server, React |
 | [OCEANWAVE](https://github.com/Danishiyan/oceanwave-tourism-platform) (team) | Tourism package customisation platform. I built the package customisation module: CRUD, pricing and budget logic, and a REST API, using the repository pattern. | Java, Spring Boot, JSP |
 | [Eco Bin](https://github.com/Danishiyan/eco-bin-smart-waste-segregation) (team of 6) | Arduino bin that sorts metal, wet and dry waste with sensors, a stepper motor and a servo. I co-wrote the sensor and sorting code. | Arduino, C++ |
 

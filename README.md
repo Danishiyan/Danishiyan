@@ -13,7 +13,7 @@ v1.7.0 retrains and redeploys itself when the Ministry of Health publishes new d
 |---|---|---|
 | [dengue-early-warning](https://github.com/Danishiyan/dengue-early-warning) · [**Live demo**](https://dengue-early-warning-lwgf.onrender.com/) · [API docs](https://dengue-early-warning-lwgf.onrender.com/docs) | Forecasts weekly dengue cases **1, 2 and 4 weeks ahead** for 26 Sri Lankan health areas, with a live map dashboard. 6.5% / 6.0% / 12.1% lower error than persistence (time-series CV 2021–2025). Retrains and redeploys itself when new data is published; tested, containerised, CI, live on Render. | Python, scikit-learn, FastAPI, Docker, MLflow, GitHub Actions, Render |
 | [letter-recognition-ml](https://github.com/Danishiyan/letter-recognition-ml) | Recognises the 26 capital letters from 16 shape features. Compared 7 models; best was an SVM with 97.3% test accuracy. | Python, scikit-learn, pandas |
-| [Ceylon Trails](https://github.com/Danishiyan/ceylon-trails-safari-management) · [**Live demo**](https://ceylon-trails.onrender.com/) (team of 6) | Safari trip management system. I built the package catalogue and booking backend, using the Observer pattern for cancellations. | Java, Spring Boot, SQL Server, React |
+| [Ceylon Trails](https://github.com/Danishiyan/ceylon-trails-safari-management) · [**Live demo**](https://ceylon-trails.onrender.com/) (team of 6) | Safari trip management system. I built the package catalogue and booking backend, using the Observer pattern for cancellations. | Java, Spring Boot, SQL Server / PostgreSQL, React, Docker |
 | [OCEANWAVE](https://github.com/Danishiyan/oceanwave-tourism-platform) (team) | Tourism package customisation platform. I built the package customisation module: CRUD, pricing and budget logic, and a REST API, using the repository pattern. | Java, Spring Boot, JSP |
 | [Eco Bin](https://github.com/Danishiyan/eco-bin-smart-waste-segregation) (team of 6) | Arduino bin that sorts metal, wet and dry waste with sensors, a stepper motor and a servo. I co-wrote the sensor and sorting code. | Arduino, C++ |
 
@@ -35,4 +35,4 @@ Python · scikit-learn · pandas · NumPy · Matplotlib · SQL · FastAPI · Doc
 
 💼 **LinkedIn:** [linkedin.com/in/danishiyan-gj](https://www.linkedin.com/in/danishiyan-gj)
 
-My commits in team projects (OCEANWAVE, Ceylon Trails) appear under my university coursework account, [IT25101436](https://github.com/IT25101436).
+My commits in OCEANWAVE appear under my university coursework account, [IT25101436](https://github.com/IT25101436).

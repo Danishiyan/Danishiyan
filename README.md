@@ -4,9 +4,11 @@ I'm studying for a **BSc (Hons) in Information Technology Specialising in Artifi
 **Aspiring AI/ML & Cloud AI Engineer:** I build ML models and ship them as tested, containerised APIs in the cloud.
 Looking for an AI/ML or Cloud AI internship.
 
-## Now
-Finishing **dengue-early-warning** ([live](https://dengue-early-warning-lwgf.onrender.com/) · [API docs](https://dengue-early-warning-lwgf.onrender.com/docs)):
-v1.7.0 retrains and redeploys itself when the Ministry of Health publishes new data. 
+## Featured project
+I deployed **dengue-early-warning**, a FastAPI service that forecasts weekly dengue cases across 26 Sri Lankan health areas.
+A weekly GitHub Actions check triggers retraining and redeployment when new data passes validation.
+
+[Live dashboard](https://dengue-early-warning-lwgf.onrender.com/) · [API docs](https://dengue-early-warning-lwgf.onrender.com/docs)
 
 ## Projects
 | Project | What it does | Tech |

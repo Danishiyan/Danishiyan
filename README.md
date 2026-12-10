@@ -30,6 +30,8 @@ A weekly GitHub Actions check triggers retraining and redeployment when new data
 - **Building AI-Powered Search with MongoDB Vector Search**, MongoDB, Dec 2026 ([verify](https://www.credly.com/badges/64d5122a-ac4f-4029-8e61-6ff800b54182))
 - **Time Series**, Kaggle, Dec 2026 ([verify](https://www.kaggle.com/learn/certification/danishiyangj/time-series))
 - **Intro to SQL**, Kaggle, Nov 2026 ([verify](https://www.kaggle.com/learn/certification/danishiyangj/intro-to-sql))
+- **Model Context Protocol: Advanced Topics**, Anthropic (Claude Academy), Dec 2026 ([verify](https://academy.claude.com/verify/1246b8a2222ae57f3c5ddb603029f37a))
+- **Introduction to Model Context Protocol**, Anthropic (Claude Academy), Dec 2026 ([verify](https://academy.claude.com/verify/1ba2274697a8523d62540f3c88b0506e))
 - **Claude Code in Action**, Anthropic (Claude Academy), Dec 2026 ([verify](https://academy.claude.com/verify/3e5ea0dd40403e808b1bba81f219abe4))
 
 ## Tools

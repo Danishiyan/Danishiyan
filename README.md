@@ -29,6 +29,7 @@ A weekly GitHub Actions check triggers retraining and redeployment when new data
 - **Oracle Agentic AI Certified Foundations Associate**, Oracle, Dec 2026 ([verify](https://catalog-education.oracle.com/pls/certview/sharebadge?id=E2C1BDB40326323557DEA46A363BFFDB0B7710BBC37973DEA42730B7D0214B8C))
 - **Time Series**, Kaggle, Dec 2026 ([verify](https://www.kaggle.com/learn/certification/danishiyangj/time-series))
 - **Intro to SQL**, Kaggle, Nov 2026 ([verify](https://www.kaggle.com/learn/certification/danishiyangj/intro-to-sql))
+- **Building AI-Powered Search with MongoDB Vector Search**, MongoDB, Dec 2026 ([verify](https://www.credly.com/badges/64d5122a-ac4f-4029-8e61-6ff800b54182))
 - **Claude Code in Action**, Anthropic (Claude Academy), Dec 2026 ([verify](https://academy.claude.com/verify/3e5ea0dd40403e808b1bba81f219abe4))
 
 ## Tools

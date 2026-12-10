@@ -22,9 +22,11 @@ A weekly GitHub Actions check triggers retraining and redeployment when new data
 ## Certifications
 <a href="https://catalog-education.oracle.com/pls/certview/sharebadge?id=2D375EC53200F77E4187BF4B2472013226831B6AC0383752EAA716AFC565AE6E"><img src="assets/oci-foundations-associate-badge.jpg" alt="Oracle Cloud Infrastructure Certified Foundations Associate badge" width="200"></a>
 <a href="https://catalog-education.oracle.com/pls/certview/sharebadge?id=468F8DE7A1234359E05552E84DFB21A9AFF3ED5EBB6DB5D6CD6830CDB309239B"><img src="assets/oci-ai-foundations-associate-badge.jpg" alt="Oracle Cloud Infrastructure Certified AI Foundations Associate badge" width="200"></a>
+<a href="https://catalog-education.oracle.com/pls/certview/sharebadge?id=E2C1BDB40326323557DEA46A363BFFDB0B7710BBC37973DEA42730B7D0214B8C"><img src="assets/agentic-ai-foundations-associate-badge.jpg" alt="Oracle Agentic AI Certified Foundations Associate badge" width="200"></a>
 
 - **Oracle Cloud Infrastructure Certified Foundations Associate**, Oracle, Nov 2026 ([verify](https://catalog-education.oracle.com/pls/certview/sharebadge?id=2D375EC53200F77E4187BF4B2472013226831B6AC0383752EAA716AFC565AE6E))
 - **Oracle Cloud Infrastructure Certified AI Foundations Associate**, Oracle, Nov 2026 ([verify](https://catalog-education.oracle.com/pls/certview/sharebadge?id=468F8DE7A1234359E05552E84DFB21A9AFF3ED5EBB6DB5D6CD6830CDB309239B))
+- **Oracle Agentic AI Certified Foundations Associate**, Oracle, Dec 2026 ([verify](https://catalog-education.oracle.com/pls/certview/sharebadge?id=E2C1BDB40326323557DEA46A363BFFDB0B7710BBC37973DEA42730B7D0214B8C))
 - **Time Series**, Kaggle, Dec 2026 ([verify](https://www.kaggle.com/learn/certification/danishiyangj/time-series))
 - **Intro to SQL**, Kaggle, Nov 2026 ([verify](https://www.kaggle.com/learn/certification/danishiyangj/intro-to-sql))
 

@@ -29,6 +29,7 @@ A weekly GitHub Actions check triggers retraining and redeployment when new data
 - **Oracle Cloud Infrastructure Certified Foundations Associate**, Oracle, Nov 2026 ([verify](https://catalog-education.oracle.com/pls/certview/sharebadge?id=2D375EC53200F77E4187BF4B2472013226831B6AC0383752EAA716AFC565AE6E))
 - **Building AI-Powered Search with MongoDB Vector Search**, MongoDB, Dec 2026 ([verify](https://www.credly.com/badges/64d5122a-ac4f-4029-8e61-6ff800b54182))
 - **Time Series**, Kaggle, Dec 2026 ([verify](https://www.kaggle.com/learn/certification/danishiyangj/time-series))
+- **Advanced SQL**, Kaggle, Dec 2026 ([verify](https://www.kaggle.com/learn/certification/danishiyangj/advanced-sql))
 - **Intro to SQL**, Kaggle, Nov 2026 ([verify](https://www.kaggle.com/learn/certification/danishiyangj/intro-to-sql))
 - **Model Context Protocol: Advanced Topics**, Anthropic (Claude Academy), Dec 2026 ([verify](https://academy.claude.com/verify/1246b8a2222ae57f3c5ddb603029f37a))
 - **Introduction to Model Context Protocol**, Anthropic (Claude Academy), Dec 2026 ([verify](https://academy.claude.com/verify/1ba2274697a8523d62540f3c88b0506e))

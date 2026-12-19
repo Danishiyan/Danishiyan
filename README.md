@@ -5,7 +5,7 @@ I'm studying for a **BSc (Hons) in Information Technology Specialising in Artifi
 Looking for an AI/ML or Cloud AI internship.
 
 ## Featured project
-I deployed **dengue-early-warning**, a FastAPI service that forecasts weekly dengue cases across 26 Sri Lankan health areas.
+I built and deployed **dengue-early-warning**, a research demo that forecasts weekly dengue cases across 26 Sri Lankan health areas through a FastAPI service. Public case data arrives about 75 days late, so it is not a validated early-warning tool.
 A weekly GitHub Actions check triggers retraining and redeployment when new data passes validation.
 
 [Live dashboard](https://dengue-early-warning-lwgf.onrender.com/) · [API docs](https://dengue-early-warning-lwgf.onrender.com/docs)
@@ -14,10 +14,10 @@ A weekly GitHub Actions check triggers retraining and redeployment when new data
 | Project | What it does | Tech |
 |---|---|---|
 | [dengue-early-warning](https://github.com/Danishiyan/dengue-early-warning) · [**Live demo**](https://dengue-early-warning-lwgf.onrender.com/) · [API docs](https://dengue-early-warning-lwgf.onrender.com/docs) | Forecasts weekly dengue cases **1, 2 and 4 weeks ahead** for 26 Sri Lankan health areas, with a live map dashboard. 6.5% / 6.0% / 12.1% lower error than persistence (time-series CV 2021–2025). Research demo: public data arrives ~75 days late, so operational early warning is not validated. Retrains and redeploys itself when new data is published; tested, containerised, CI, live on Render. | Python, scikit-learn, FastAPI, Docker, MLflow, GitHub Actions, Render |
-| [letter-recognition-ml](https://github.com/Danishiyan/letter-recognition-ml) | Recognises the 26 capital letters from 16 shape features. Compared 7 models; best was an SVM with 97.3% test accuracy. | Python, scikit-learn, pandas |
+| [letter-recognition-ml](https://github.com/Danishiyan/letter-recognition-ml) | Recognises the 26 capital letters from 16 shape features. Compared 7 models and picked an SVM by cross-validation (96.2%). It scored 97.3% on the test set, which is slightly optimistic because an earlier version had already used that set. | Python, scikit-learn, pandas |
 | [Ceylon Trails](https://github.com/Danishiyan/ceylon-trails-safari-management) · [**Live demo**](https://ceylon-trails.onrender.com/) (team of 6) | Safari trip management system. I built the package catalogue and booking backend, using the Observer pattern for cancellations. | Java, Spring Boot, SQL Server / PostgreSQL, React, Docker |
-| [Signal Lab](https://github.com/Danishiyan/signal-forecast) · [**Live demo**](https://danishiyan.github.io/signal-forecast/) | Forecasts wireless signal quality 0.5 ms ahead. At 22.5 m/s, the LSTM reduced mean absolute error by 55% versus repeating the last reading in NVIDIA Sionna simulations. Try your own readings in the browser. | PyTorch, NVIDIA Sionna, FastAPI, Docker, JavaScript |
-| [OCEANWAVE](https://github.com/Danishiyan/oceanwave-tourism-platform) (team) | Tourism package customisation platform. I built the package customisation module: CRUD, pricing and budget logic, and a REST API, using the repository pattern. | Java, Spring Boot, JSP |
+| [Signal Lab](https://github.com/Danishiyan/signal-forecast) · [**Live demo**](https://danishiyan.github.io/signal-forecast/) | Forecasts wireless signal quality 0.5 ms ahead. In NVIDIA Sionna simulations, the LSTM cut mean absolute error by 55% versus repeating the last reading at 22.5 m/s, but was 26% worse at 40 m/s. Simulated channels only. Try your own readings in the browser. | PyTorch, NVIDIA Sionna, FastAPI, Docker, JavaScript |
+| [OCEANWAVE](https://github.com/Danishiyan/oceanwave-tourism-platform) (team of 6) | Tourism package customisation platform. I built the package customisation module: the package service, controller and REST API. | Java, Spring Boot, JSP |
 | [Eco Bin](https://github.com/Danishiyan/eco-bin-smart-waste-segregation) (team of 6) | Arduino bin that sorts metal, wet and dry waste with sensors, a stepper motor and a servo. I co-wrote the sensor and sorting code. | Arduino, C++ |
 
 ## Certifications

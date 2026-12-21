@@ -20,6 +20,9 @@ A weekly GitHub Actions check triggers retraining and redeployment when new data
 | [OCEANWAVE](https://github.com/Danishiyan/oceanwave-tourism-platform) (team of 6) | Tourism package customisation platform. I built the package customisation module: the package service, controller and REST API. | Java, Spring Boot, JSP |
 | [Eco Bin](https://github.com/Danishiyan/eco-bin-smart-waste-segregation) (team of 6) | Arduino bin that sorts metal, wet and dry waste with sensors, a stepper motor and a servo. I co-wrote the sensor and sorting code. | Arduino, C++ |
 
+## Awards
+- **Dean's List**, Faculty of Computing, SLIIT: Year 1, Semester 2 (Jan–Jun 2026), semester GPA 3.74
+
 ## Certifications
 <a href="https://catalog-education.oracle.com/pls/certview/sharebadge?id=E2C1BDB40326323557DEA46A363BFFDB0B7710BBC37973DEA42730B7D0214B8C"><img src="assets/agentic-ai-foundations-associate-badge.jpg" alt="Oracle Agentic AI Certified Foundations Associate badge" width="200"></a>
 <a href="https://catalog-education.oracle.com/pls/certview/sharebadge?id=468F8DE7A1234359E05552E84DFB21A9AFF3ED5EBB6DB5D6CD6830CDB309239B"><img src="assets/oci-ai-foundations-associate-badge.jpg" alt="Oracle Cloud Infrastructure Certified AI Foundations Associate badge" width="200"></a>

@@ -6,7 +6,7 @@ import re
 from common import PAGE, Case, add, choose, exams, featured, project, section, settings, swap
 from studio import cards, choices, icons, letters, logos, palette, readme, window
 
-SHOT = 'demo = "https://example.com/"\nscreen = "pictures/photo.jpg"\nscreen_words = "The start page."\nshort = "One line"\n'
+SHOT = 'demo = "https://example.com/"\nscreen = "pictures/photo.jpg"\nscreen_words = "The start page."\nshort = "One line"\nbig = "Maps"\nbig_words = "for everybody"\n'
 
 
 class Projects(Case):
@@ -30,7 +30,7 @@ class Projects(Case):
         for count in range(6):
             d = settings()
             shown = next(p for p in d["projects"] if p.get("screen"))
-            apps = [{**shown, "name": f"App {n}"} for n in range(count)]
+            apps = [{**shown, "name": f"App {n}", "colour": ""} for n in range(count)]
             d["projects"] = [{k: v for k, v in p.items() if not k.startswith("screen")} for p in d["projects"]] + apps
             with self.subTest(count):
                 pictures, text = self.good(d)
@@ -40,7 +40,8 @@ class Projects(Case):
 
     def test_what_a_demo_card_needs(self):
         self.refused(add(project(more=SHOT.replace('demo = "https://example.com/"\n', ""))), "a screenshot but no demo")
-        self.refused(add(project(more=SHOT.replace('short = "One line"\n', ""))), "needs short")
+        for line in ("short", "big", "big_words"):
+            self.refused(add(project(more=re.sub(rf'(?m)^{line} = .*\n', "", SHOT))), f"needs {line}")
         self.refused(add(project(more=SHOT.replace('screen_words = "The start page."\n', ""))), "needs screen_words")
         self.refused(add(project(more=SHOT.replace("photo.jpg", "none.jpg"))), "no picture file")
         self.refused(add(project(more=SHOT + 'screen_phone = "pictures/none.jpg"\n')), "no picture file")
@@ -305,9 +306,9 @@ class Rules(Case):
 
     def test_the_same_number_on_the_demo_card(self):
         """New results are written in the row. The line under the picture must not keep the old number."""
-        page = swap('short = "Team of 4. I built the map and the booking part"', 'short = "30% faster booking"')
+        page = swap('short = "Team of 4. I built the map and the booking part"', 'short = "30% faster booking for a team"')
         self.good(swap("**I built** the map", "30% faster booking. **I built** the map", page))
-        self.refused(swap("**I built** the map", "35% faster booking. **I built** the map", page), "Trip Planner", "30%", "short")
+        self.refused(swap("**I built** the map", "35% faster booking. **I built** the map", page), "Trip Planner", "says 30%,")
 
     def test_the_date_of_the_map_follows_the_robot(self):
         """It writes the new week behind the words "week of". Without them, an old date would stand above new numbers."""

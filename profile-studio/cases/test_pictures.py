@@ -1,4 +1,5 @@
 """prepare_picture.py: my photo, badges and screenshots get the right shape and size, without private data."""
+import itertools
 import re
 import shutil
 import subprocess
@@ -50,8 +51,8 @@ class Pictures(Case):
 class Shapes(Pictures):
     def test_every_kind(self):
         wide, tall = Image.new("RGB", (2400, 1500), "#336699"), Image.new("RGB", (1170, 2532), "#336699")
-        for words, name, size in ((("photo",), "photo.jpg", (384, 384)), (("demo", "app"), "live-app.jpg", (782, 470)),
-                                  (("phone", "app"), "live-app-phone.jpg", (360, 453)), (("screen", "app"), "app.jpg", (960, 600))):
+        for words, name, size in ((("photo",), "photo.jpg", (384, 384)), (("demo", "app"), "live-app.jpg", (742, 294)),
+                                  (("phone", "app"), "live-app-phone.jpg", (360, 308)), (("screen", "app"), "app.jpg", (960, 600))):
             for picture in (wide, tall):
                 with self.subTest(words[0], size=picture.size):
                     self.assertEqual(self.run_it(words[0], self.file(picture), *words[1:])[0], 0)
@@ -73,8 +74,27 @@ class Shapes(Pictures):
         ImageDraw.Draw(page).rectangle((0, 0, 1000, 620), fill="#ff0000")
         self.run_it("demo", self.file(page), "app")
         made = Image.open(self.one())
-        self.assertGreater(made.getpixel((390, 5))[0], 200)
-        self.assertGreater(made.getpixel((390, 460))[0], 200)
+        self.assertGreater(made.getpixel((370, 5))[0], 200)
+        self.assertGreater(made.getpixel((370, 285))[0], 200)
+
+    def test_the_part_that_says_the_most(self):
+        """left, top and width choose a part of the screenshot; the height follows from the shape of the window."""
+        page = Image.new("RGB", (2000, 1800), "#0000ff")
+        ImageDraw.Draw(page).rectangle((400, 1000, 1400, 1400), fill="#ff0000")
+        for kind, part in (("demo", "400,1000,1000"), ("phone", "500, 1010, 450")):
+            with self.subTest(kind):
+                self.assertEqual(self.run_it(kind, self.file(page), "app", part)[0], 0)
+                made = Image.open(max(self.made.iterdir(), key=lambda file: file.stat().st_mtime_ns))
+                for x, y in itertools.product((3, made.width - 4), (3, made.height - 4)):
+                    self.assertGreater(made.getpixel((x, y))[0], 200, (x, y))
+
+    def test_a_part_that_is_not_there(self):
+        photo = self.file(Image.new("RGB", (1000, 800), "#336699"))
+        for part in ("900,0,400", "0,700,900", "-5,0,300", "0,0,0", "10,20", "a,b,c", "all"):
+            with self.subTest(part):
+                code, _ = self.run_it("demo", photo, "app", part)
+                self.assertIn("left,top,width", str(code))
+        self.assertEqual(list(self.made.iterdir()), [])
 
     def test_even_the_hardest_picture_stays_small(self):
         """check.py refuses files over 150 KB, so this tool must never make one."""
@@ -200,7 +220,7 @@ class Answers(Pictures):
         said = self.run_it("demo", self.file(Image.new("RGB", (1000, 700), "#336699")), "app")[1]
         said += self.run_it("phone", self.file(Image.new("RGB", (390, 800), "#336699")), "app")[1]
         lines = re.findall(r"(?m)^\w+ = .*$", said)
-        self.assertEqual([line.split(" = ")[0] for line in lines], ["screen", "screen_words", "short", "screen_phone"])
+        self.assertEqual([line.split(" = ")[0] for line in lines], ["screen", "screen_words", "short", "big", "big_words", "screen_phone"])
         home = self.folder()
         self.set(art, "HOME", home)
         for pictures in (EXAMPLE / "pictures", self.made):

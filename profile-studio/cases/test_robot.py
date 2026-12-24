@@ -635,7 +635,7 @@ class NewsOnThePage(Case):
         self.good(PAGE.replace(number, '[[results]]\nvalue = "demos"\nname = "Live demos"\nnote = "open them in your browser"\n\n'), news=dict(gone=DEMOS))
 
     def test_a_mistake_is_reported_while_a_demo_is_gone(self):
-        page = add(project(more='screen = "pictures/photo.jpg"\nscreen_words = "The start page."\nshort = "One line"'))
+        page = add(project(more='screen = "pictures/photo.jpg"\nscreen_words = "The start page."\nshort = "One line"\nbig = "Maps"\nbig_words = "for everybody"'))
         for news in ({}, dict(gone=DEMOS[:1])):
             with self.subTest(news):
                 self.assertIn("a screenshot but no demo", " ".join(self.built(page, news)[3]))

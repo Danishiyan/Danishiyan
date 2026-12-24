@@ -4,7 +4,7 @@ import re
 import check
 import test_page
 from common import PAGE, REPO, Case, add, my_page
-from studio import icons, letters, palette, window
+from studio import icons, letters, palette, posters, window
 
 
 class Html(test_page.Html):
@@ -34,6 +34,9 @@ class Notes(Case):
             said = note[1].split(", ") if note else []
             if set(said) & set(names):                      # a note of my own, such as "my favourite", is fine
                 self.assertEqual(said, list(names), key)
+        note = re.search(r"(?m)^#\s+colour\s+(.*?):", self.text)
+        if note:
+            self.assertEqual(re.split(", | or ", note[1]), list(posters.COLOURS))
         note = re.search(r"(?m)^# icon: (.*(?:\n#  .*)*)", self.text)
         if note:
             self.assertEqual(re.split(r",\s+", re.sub(r"\n#\s+", " ", note[1])), [*icons.PROJECT, "or auto"])

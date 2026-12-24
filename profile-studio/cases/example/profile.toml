@@ -1,0 +1,252 @@
+# A page for the test cases. It uses every block and every kind of line that profile.toml knows, and nothing in it is real.
+# My real page can change at any time without disturbing the test cases, because they use this one.
+# octocat is the account that GitHub uses in its own examples.
+
+[style]
+colours = "lagoon"
+look = "pixel"
+font = "friendly"
+window = "colombo"
+order = ["about", "links", "results", "demos", "tools", "featured", "projects", "certificates"]
+
+[auto]
+photo = true
+commits = true
+forecast = "https://fever.example.com/forecasts?weeks_ahead=1"
+demos = true
+
+[me]
+github = "octocat"
+name = "Sam Example"
+sign = "Sam Example"
+role = "Student who likes maps"
+status = "Open to internships"
+about = "I build small apps, test them and run them in the cloud."
+photo = "pictures/photo.jpg"
+linkedin = "https://www.linkedin.com/in/example"
+email = "sam@example.com"
+awards = [
+  "**First prize**, a school fair, Colombo, Mar 2026",
+]
+facts = [
+  { icon = "cap", text = "BSc in Information Technology" },
+  { icon = "cup", text = "First prize at a school fair" },
+  { icon = "bolt", text = "Now building Rule Finder" },
+]
+
+[[me.links]]
+name = "Portfolio"
+icon = "globe"
+link = "https://www.example.org/"
+
+[[results]]
+value = "12%"
+name = "Fever"
+note = "lower error than repeating the last count"
+
+[[results]]
+value = "demos"
+name = "Live demos"
+note = "open them in your browser"
+
+[[results]]
+value = "4"
+name = "People"
+note = "in the team of Trip Planner"
+
+[featured]
+name = "Fever Forecast"
+link = "https://github.com/octocat/fever-forecast"
+text = "Forecasts weekly fever cases for 26 areas and looks for new data every week."
+note = "An example. It is not a warning tool."
+tech = ["Python", "scikit-learn", "FastAPI", "Docker"]
+picture = "map"
+chart_title = "Average error in cases"
+chart_note = "Lower is better."
+baseline = "Repeat the last count"
+model = "My model"
+block = 1
+errors = [
+  { label = "1 week", baseline = 11.3, model = 10.6 },
+  { label = "4 weeks", baseline = 17.0, model = 15.0 },
+]
+flow_title = "How it runs every week"
+flow = [
+  { icon = "database", name = "Data", note = "weekly cases" },
+  { icon = "chip", name = "Training", note = "with new data" },
+  { icon = "screen", name = "Dashboard", note = "shows the forecast" },
+]
+buttons = [
+  { words = "Dashboard", icon = "play", link = "https://fever.example.com/", main = true },
+  { words = "Code", icon = "code", link = "https://github.com/octocat/fever-forecast" },
+]
+
+[map]
+title = "Example forecast, week of 17 Aug 2026"
+
+[map.cases]
+Ampara = 14.4
+Anuradhapura = 42.8
+Badulla = 47
+Batticaloa = 19.5
+Colombo = 495.6
+Galle = 108.9
+Gampaha = 496.7
+Hambanthota = 57.7
+Jaffna = 16.9
+Kalmune = 39.7
+Kalutara = 138.1
+Kandy = 223.9
+Kegalle = 99.5
+Kilinochchi = 3.0
+Kurunegala = 72.8
+Mannar = 2.4
+Matale = 30.0
+Matara = 299.5
+Monaragala = 30.9
+Mullaitivu = 0
+NuwaraEliya = 27.9
+Polonnaruwa = 10.5
+Puttalam = 64.3
+Ratnapura = 73.4
+Trincomalee = 19.4
+Vavuniya = 6.8
+
+[[projects]]
+name = "Fever Forecast"
+icon = "mosquito"
+link = "https://github.com/octocat/fever-forecast"
+demo = "https://fever.example.com/"
+docs = "https://fever.example.com/docs"
+text = "Forecasts weekly fever cases for 26 areas. **12% lower error** than repeating the last count."
+short = "12% lower error than the simple method"
+screen = "pictures/fever.jpg"
+screen_phone = "pictures/fever-phone.jpg"
+screen_words = "a map with the forecast for every area."
+tech = ["Python", "scikit-learn", "FastAPI", "Docker"]
+
+[[projects]]
+name = "Trip Planner"
+icon = "leopard"
+link = "https://github.com/octocat/trip-planner"
+demo = "https://trips.example.com/"
+tag = "team of 4"
+text = "Plans trips for small groups. **I built** the map and the booking part."
+short = "Team of 4. I built the map and the booking part"
+screen = "pictures/trips.jpg"
+screen_phone = "pictures/trips-phone.jpg"
+screen_words = "the start page with a map."
+tech = ["Java", "Spring Boot", "PostgreSQL"]
+
+[[projects]]
+name = "Rule Finder"
+icon = "scales"
+link = "https://github.com/octocat/rule-finder"
+tag = "in development"
+text = "Shows which rules apply to an app ([read more](https://www.example.org/rules))."
+tech = ["Python", "FastAPI"]
+
+[[projects]]
+name = "Sorting Bin"
+icon = "bin"
+link = "https://github.com/octocat/sorting-bin"
+tag = "team of 4"
+text = "A bin that sorts metal and paper with sensors. **I wrote** the sensor code."
+tech = ["Arduino", "C++"]
+
+[[projects]]
+name = "Radio Lab"
+icon = "antenna"
+link = "https://github.com/octocat/radio-lab"
+text = "Looks half a millisecond into the future of a radio signal."
+tech = ["PyTorch", "JavaScript"]
+
+[[tools]]
+name = "Machine learning"
+items = ["Python", "scikit-learn", "NumPy"]
+
+[[tools]]
+name = "Running apps"
+items = ["FastAPI", "Docker", "pytest"]
+
+[proof]
+NumPy = "fever-forecast"
+pytest = "the tests in fever-forecast"
+
+[[sections]]
+title = "Pull requests"
+before = "projects"
+lines = ["**a map tool:** [a better legend](https://github.com/example/map/pull/1), merged in Jan 2027"]
+
+[[sections]]
+title = "Dates"
+timeline = [
+  { date = "Jun 2025", text = "Started to study" },
+  { date = "Now", text = "Building Rule Finder" },
+]
+
+[[sections]]
+title = "Habits"
+points = [
+  { icon = "star", text = "Small steps." },
+  { icon = "work", text = "Tests first." },
+]
+
+[[sections]]
+title = "Kind words"
+quote = "Careful and quick."
+by = "A. Teacher, lecturer"
+link = "https://www.linkedin.com/in/example/details/recommendations/"
+
+[[sections]]
+title = "My desk"
+picture = "pictures/trips.jpg"
+picture_words = "A desk with a small computer."
+text = "This is where it all happens."
+
+[[certificates]]
+title = "Cloud Basics"
+badge = "pictures/badge.png"
+short = "Cloud Basics"
+full = "Example Cloud Certified Basics"
+issuer = "Example Cloud"
+date = "Dec 2026"
+link = "https://www.example.org/verify/1"
+
+[[certificates]]
+title = "Data Basics"
+short = "Data Basics"
+full = "Example Data Certified Basics"
+issuer = "Example Data"
+date = "Nov 2026"
+link = "https://www.example.org/verify/2"
+
+[[more_certificates]]
+full = "Intro to SQL"
+issuer = "Example School"
+date = "Nov 2026"
+link = "https://www.example.org/verify/3"
+
+[[more_certificates]]
+full = "Intro to Maps"
+issuer = "Example School"
+date = "Oct 2026"
+link = "https://www.example.org/verify/4"
+
+[room]
+frame = "robot"
+commits = [
+  "feat: add a forecast map",
+  "test: add tests for the map",
+  "fix: round late",
+  "docs: add a guide",
+  "build: pin all versions",
+  "ci: run the tests every day",
+  "chore: tidy up",
+]
+objects = [
+  ["The big screen", "real commit messages"],
+  ["The leopard", "Trip Planner"],
+  ["The antenna", "Radio Lab"],
+  ["The framed robot", "my next project"],
+]

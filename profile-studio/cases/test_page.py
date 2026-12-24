@@ -4,7 +4,7 @@ import re
 from html.parser import HTMLParser
 
 import check
-from common import Case, add, featured, project, quiet, section, settings, swap
+from common import PAGE, Case, add, featured, project, quiet, section, settings, swap
 from studio import preview, readme
 
 
@@ -165,6 +165,14 @@ class Text(Case):
         rows = re.findall(r"(?m)^\| (.+?) \| (.+?) \|$", text)
         self.assertEqual(rows[1:-1], [tuple(one) for one in d["room"]["objects"]])      # between the title and the window
         self.assertEqual(rows[-1], ("The window", "Colombo, with the Lotus Tower"))
+
+    def test_the_list_of_objects_can_be_left_out(self):
+        """Then the room, the email address and everything else stay as they are."""
+        text = self.good(PAGE)[1]
+        folded = re.search(r"(?s)<details>.*?</details>\n\n?", text)[0]
+        self.assertIn("What&#x27;s in the room?", folded)
+        self.assertEqual(self.good(swap("[room]\n", "[room]\nexplain = true\n"))[1], text)
+        self.assertEqual(self.good(swap("[room]\n", "[room]\nexplain = false\n"))[1], text.replace(folded, ""))
 
     def test_how_long_a_demo_needs(self):
         """My free servers sleep. The picture and its description say the same, and they do not promise too much."""

@@ -108,7 +108,7 @@ FORM = {
                    "quote?": text, "by?": text, "link?": link, "picture?": file, "picture_words?": text, "text?": text}],
     "certificates": [{"title": text, "badge?": file, "short": text, "full": text, "issuer": text, "date": text, "link": link}],
     "more_certificates?": [{"full": text, "issuer": text, "date": text, "link": link}],
-    "room": {"frame?": text, "commits": [commit], "objects": [(text, text)]},
+    "room": {"explain?": switch, "frame?": text, "commits": [commit], "objects": [(text, text)]},
 }
 # auto.json, where refresh.py keeps its news
 NEWS = {"photo?": text, "commits?": [commit], "commits_week?": text, "forecast?": {"week": week, "cases": dict.fromkeys(AREAS, cases)},

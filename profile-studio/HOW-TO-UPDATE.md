@@ -105,6 +105,7 @@ A new colour theme is a block in `studio/themes.py`. A new project icon is a dra
 | a new tool | `[[tools]]`; its logo appears by itself. A project must use it, or `[proof]` must say where it is proven |
 | a new badge or screenshot | `python3 profile-studio/prepare_picture.py` makes it the right size and removes private data from it |
 | the next project gets a place in the room | `frame = "robot"` in `[room]` hangs its icon on the wall |
+| visitors should read what every object in the room stands for | `explain = true` in `[room]` shows a folded list near the end of the page |
 
 GitHub itself shows my round photo, name, bio, pins and the green contribution graph. I change those on github.com.
 

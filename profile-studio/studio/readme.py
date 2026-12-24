@@ -192,7 +192,9 @@ def write(d):
                        + (f"{me['status']}. " if me.get("status") else "") + f"{me['about']} " + " ".join(fact["text"].rstrip(".") + "." for fact in me["facts"]))],
         "links": [row(link(me["linkedin"], picture("button-linkedin", "LinkedIn")),
                       link("mailto:" + me["email"], picture("button-email", "Email")),
-                      *(link(b["link"], picture("button-" + slug(b["name"]), b["name"])) for b in me["links"]))],
+                      *(link(b["link"], picture("button-" + slug(b["name"]), b["name"])) for b in me["links"])),
+                  # In a browser without an email app the button does nothing. So the address stands here to be copied.
+                  f'<p align="center"><samp>{me["email"]}</samp></p>\n'],
         "demos": [card(repos, "heading-demos", f"Live demos. {WAITING}"),
                   row(*(link(p["demo"], picture("demo-" + slug(p["name"]), f"{p['name']}, live demo. {p['short']}. Screenshot: {p['screen_words']}",
                                                 "100%" if across == 1 else "49.9%")) for p, _, across in demo_rows(live(d))))] if live(d) else [],

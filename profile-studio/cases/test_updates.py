@@ -174,6 +174,7 @@ class AboutMe(Case):
         text = self.good(swap(old, "new@example.com"))[1]
         self.assertNotIn(old, text)
         self.assertEqual(text.count("mailto:new@example.com"), 2)
+        self.assertEqual(text.count("<samp>new@example.com</samp>"), 1)
 
     def test_without_a_photo(self):
         pictures, _ = self.good(swap('photo = "pictures/photo.jpg"', ""))

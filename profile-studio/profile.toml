@@ -209,7 +209,7 @@ colour = "green"
 screen = "pictures/live-ceylon-trails.jpg"
 screen_phone = "pictures/live-ceylon-trails-phone.jpg"
 screen_words = "the start page with a leopard in Yala and the words: Where the leopard waits."
-tech = ["Java", "Spring Boot", "Spring Data JPA", "PostgreSQL", "SQL Server", "React", "Docker", "Render"]
+tech = ["Java", "Spring Boot", "Spring Data JPA", "Spring Security", "PostgreSQL", "SQL Server", "React", "Docker", "Render"]
 
 [[projects]]
 name = "Signal Lab"

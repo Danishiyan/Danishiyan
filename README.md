@@ -43,7 +43,7 @@
 <tr>
 <td align="center"><a href="https://github.com/Danishiyan/ceylon-trails-safari-management"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/pixel/icon-ceylon-trails-night.svg"><img src="assets/pixel/icon-ceylon-trails-day.svg" width="40" alt=""></picture><br><b>Ceylon Trails</b></a><br><a href="https://ceylon-trails.onrender.com/">Live demo</a><br><i>team of 6</i></td>
 <td>Safari trip management system. <b>I built</b> the package catalogue and the booking backend, using the Observer pattern for cancellations.</td>
-<td><code>Java</code> <code>Spring&nbsp;Boot</code> <code>Spring&nbsp;Data&nbsp;JPA</code> <code>PostgreSQL</code> <code>SQL&nbsp;Server</code> <code>React</code> <code>Docker</code> <code>Render</code></td>
+<td><code>Java</code> <code>Spring&nbsp;Boot</code> <code>Spring&nbsp;Data&nbsp;JPA</code> <code>Spring&nbsp;Security</code> <code>PostgreSQL</code> <code>SQL&nbsp;Server</code> <code>React</code> <code>Docker</code> <code>Render</code></td>
 </tr>
 <tr>
 <td align="center"><a href="https://github.com/Danishiyan/signal-forecast"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/pixel/icon-signal-lab-night.svg"><img src="assets/pixel/icon-signal-lab-day.svg" width="40" alt=""></picture><br><b>Signal Lab</b></a><br><a href="https://danishiyan.github.io/signal-forecast/">Live demo</a></td>

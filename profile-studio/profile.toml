@@ -84,7 +84,7 @@ name = "Dengue Early Warning"
 link = "https://github.com/Danishiyan/dengue-early-warning"
 text = "Forecasts weekly dengue cases 1, 2 and 4 weeks ahead for Sri Lanka's 26 health areas. A weekly check retrains and redeploys it when new data passes validation."
 note = "Research demo: public case data arrives about 75 days late, so it is not a validated early-warning tool."
-tech = ["Python", "scikit-learn", "FastAPI", "Docker", "MLflow", "GitHub Actions"]
+tech = ["Python", "pandas", "scikit-learn", "MLflow", "FastAPI", "Docker", "GitHub Actions"]
 picture = "map"
 chart_title = "Average error in cases per area per week"
 chart_note = "Average over 2021–2025. Lower is better."
@@ -169,7 +169,7 @@ colour = "amber"
 screen = "pictures/live-dengue.jpg"
 screen_phone = "pictures/live-dengue-phone.jpg"
 screen_words = "part of a tile map of Sri Lanka with the forecast cases of each health area, most of them in Gampaha (497) and Colombo (496)."
-tech = ["Python", "scikit-learn", "FastAPI", "Docker", "MLflow", "GitHub Actions", "Render"]
+tech = ["Python", "pandas", "NumPy", "scikit-learn", "MLflow", "FastAPI", "JavaScript", "pytest", "Docker", "GitHub Actions", "Render"]
 
 [[projects]]
 name = "ClausePath"
@@ -186,14 +186,14 @@ colour = "blue"
 screen = "pictures/live-clausepath.jpg"
 screen_phone = "pictures/live-clausepath-phone.jpg"
 screen_words = "a result: the rule to tell people that they are interacting with an AI system applies, AI Act Article 50(1)."
-tech = ["Python", "FastAPI", "ONNX Runtime", "Pydantic", "Docker", "GitHub Actions", "Render"]
+tech = ["Python", "Hugging Face", "ONNX Runtime", "NumPy", "Pydantic", "FastAPI", "Jinja2", "pytest", "Docker", "GitHub Actions", "Render"]
 
 [[projects]]
 name = "Letter Recognition"
 icon = "letter"
 link = "https://github.com/Danishiyan/letter-recognition-ml"
 text = "Recognises capital letters from 16 shape features. Cross-validation picked an SVM from 7 models (96.2%). **97.3% test accuracy**, a little optimistic: an earlier version used that set."
-tech = ["Python", "scikit-learn", "pandas"]
+tech = ["Python", "pandas", "scikit-learn", "Matplotlib", "pytest"]
 
 [[projects]]
 name = "Ceylon Trails"
@@ -209,7 +209,7 @@ colour = "green"
 screen = "pictures/live-ceylon-trails.jpg"
 screen_phone = "pictures/live-ceylon-trails-phone.jpg"
 screen_words = "the start page with a leopard in Yala and the words: Where the leopard waits."
-tech = ["Java", "Spring Boot", "SQL Server", "PostgreSQL", "React", "Docker"]
+tech = ["Java", "Spring Boot", "Spring Data JPA", "PostgreSQL", "SQL Server", "React", "Docker", "Render"]
 
 [[projects]]
 name = "Signal Lab"
@@ -224,7 +224,7 @@ colour = "violet"
 screen = "pictures/live-signal-lab.jpg"
 screen_phone = "pictures/live-signal-lab-phone.jpg"
 screen_words = "the newest signal readings as a chart, with the forecast of the next one: 3.18 dB."
-tech = ["PyTorch", "NVIDIA Sionna", "FastAPI", "Docker", "JavaScript"]
+tech = ["Python", "PyTorch", "NVIDIA Sionna", "NumPy", "scikit-learn", "FastAPI", "JavaScript", "Docker"]
 
 [[projects]]
 name = "OCEANWAVE"
@@ -245,24 +245,21 @@ tech = ["Arduino", "C++"]
 # Only tools that a project above uses, or that are proven under [proof].
 [[tools]]
 name = "Machine learning"
-items = ["Python", "PyTorch", "scikit-learn", "pandas", "NumPy", "Matplotlib"]
+items = ["Python", "PyTorch", "scikit-learn", "pandas", "NumPy", "Hugging Face", "NVIDIA Sionna", "Matplotlib"]
 
 [[tools]]
 name = "Shipping models"
-items = ["FastAPI", "Docker", "GitHub Actions", "MLflow", "ONNX Runtime", "pytest"]
+items = ["FastAPI", "Docker", "GitHub Actions", "MLflow", "ONNX Runtime", "Pydantic", "pytest"]
 
 [[tools]]
 name = "Cloud and data"
-items = ["Oracle Cloud (OCI)", "Render", "SQL"]
+items = ["Oracle Cloud (OCI)", "Render", "PostgreSQL", "SQL Server", "SQL"]
 
 [[tools]]
 name = "Backend and tools"
-items = ["Java", "Spring Boot", "Git"]
+items = ["Java", "Spring Boot", "JavaScript", "Git"]
 
 [proof]
-NumPy = "dengue-early-warning and signal-forecast"
-Matplotlib = "dengue-early-warning, letter-recognition-ml and signal-forecast"
-pytest = "the tests in dengue-early-warning, letter-recognition-ml and clausepath"
 SQL = "Kaggle Advanced SQL; the databases of Ceylon Trails"
 "Oracle Cloud (OCI)" = "three Oracle certifications"
 Git = "every repository"

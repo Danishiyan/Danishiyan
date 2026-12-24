@@ -1,0 +1,48 @@
+{
+ "commits": [
+  "feat: add a page to search the law",
+  "test: measure search by meaning",
+  "fix: reject blocked downloads",
+  "build: pin dependency versions",
+  "fix: scale inside each CV fold",
+  "feat: redeploy automatically",
+  "fix: require every validated area",
+  "ci: run v1.4 selection",
+  "feat: show 10 predictions in demo"
+ ],
+ "commits_week": "2026-52",
+ "forecast": {
+  "cases": {
+   "Ampara": 14.4,
+   "Anuradhapura": 42.8,
+   "Badulla": 47.0,
+   "Batticaloa": 28.0,
+   "Colombo": 495.6,
+   "Galle": 108.9,
+   "Gampaha": 496.7,
+   "Hambanthota": 57.7,
+   "Jaffna": 16.9,
+   "Kalmune": 39.7,
+   "Kalutara": 138.1,
+   "Kandy": 223.9,
+   "Kegalle": 84.8,
+   "Kilinochchi": 3.0,
+   "Kurunegala": 72.8,
+   "Mannar": 2.4,
+   "Matale": 30.0,
+   "Matara": 79.7,
+   "Monaragala": 30.9,
+   "Mullaitivu": 3.6,
+   "NuwaraEliya": 27.9,
+   "Polonnaruwa": 10.5,
+   "Puttalam": 64.3,
+   "Ratnapura": 73.4,
+   "Trincomalee": 10.2,
+   "Vavuniya": 6.8
+  },
+  "week": "17 Aug 2026"
+ },
+ "gone": [],
+ "missed": {},
+ "photo": "c1033311386b42bc"
+}

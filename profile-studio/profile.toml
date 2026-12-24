@@ -1,0 +1,383 @@
+# ------------------------------------------------------------------
+#  Everything my GitHub profile says.
+#  1. Change the words, numbers or links below.
+#  2. Run:   python3 profile-studio/build.py --preview
+#  Lines that start with # are notes and are ignored.
+# ------------------------------------------------------------------
+
+# How the page looks. Change one word and build again.
+# To see every choice as pictures:   python3 profile-studio/build.py --choices
+[style]
+colours = "lagoon"      # lagoon, midnight, forest, violet, graphite, sunset
+look = "pixel"          # pixel, soft, clean, code
+font = "friendly"       # friendly, modern, technical, engineer, round, book
+window = "colombo"      # colombo, hills, sigiriya, beach
+# The parts below the room, from top to bottom. demos, tools, results and featured may be left out.
+# results is a strip of big numbers; it is not shown now, because the demos and the table already say them.
+order = ["about", "links", "demos", "tools", "featured", "projects", "certificates"]
+
+# What GitHub refreshes by itself every day (refresh.py). It saves the news in auto.json and never touches this file.
+# Write false to keep my own words and photo.
+[auto]
+photo = true            # my GitHub profile photo on the About card
+commits = true          # my newest commit messages on the big screen (once a week)
+forecast = "https://dengue-early-warning-lwgf.onrender.com/forecasts?weeks_ahead=1"     # the dengue map
+demos = true            # a demo that does not answer for two days leaves the page until it answers again
+
+[me]
+github = "Danishiyan"
+name = "Danishiyan G.J"
+sign = "Danishiyan G.J"                 # the name sign in the room (up to about 14 letters)
+role = "Aspiring AI/ML & Cloud AI Engineer"
+status = "Open to AI/ML and Cloud AI internships"       # with a green light; leave it out when it is no longer true
+about = "I build machine-learning models and ship them as tested, containerised APIs in the cloud."
+photo = "pictures/photo.jpg"            # my real photo, square
+linkedin = "https://www.linkedin.com/in/danishiyan-gj"
+email = "jeyakumardanishiyan2004@gmail.com"
+awards = [                              # the newest or strongest first
+  "**Dean's List**, Faculty of Computing, SLIIT: Year 1, Semester 2 (Jan–Jun 2026), semester GPA 3.74",
+]
+
+# Short facts on the About card. Useful icons: cap, school, cup, star, work, people, merge, globe, page, bolt; all of them: build.py --choices
+# The bolt line is what I work on NOW, so keep it fresh.
+facts = [
+  { icon = "cap", text = "BSc (Hons) in Information Technology Specialising in Artificial Intelligence" },
+  { icon = "school", text = "Sri Lanka Institute of Information Technology (SLIIT), 2025–2029" },
+  { icon = "cup", text = "Dean's List, Year 1 Semester 2 (semester GPA 3.74)" },
+  { icon = "bolt", text = "Now building ClausePath: which AI rules apply to a product" },
+]
+
+# More buttons next to LinkedIn and Email. Each one also gets a line under the page. Remove the # signs to use it:
+# [[me.links]]
+# name = "Portfolio"
+# icon = "globe"
+# link = "https://example.com"
+
+# The big numbers (3 to 5). Keep each note honest: say what was measured and against what.
+[[results]]
+value = "12.1%"
+name = "Dengue"
+note = "lower error, 4 weeks ahead, vs repeating the last count"
+
+[[results]]
+value = "97.3%"
+name = "Letters"
+note = "test accuracy, and 96.2% in cross-validation"
+
+[[results]]
+value = "55%"
+name = "Signal"
+note = "lower error at 22.5 m/s, on simulated channels"
+
+[[results]]
+value = "demos"                         # counted from the demo lines of the projects below
+name = "Live demos"
+note = "running online, open them in your browser"
+
+# The big card. To feature another project, change these words. picture can be:
+#   "map"                    the dengue map below
+#   "pictures/app.jpg"       a real screenshot; then also write picture_words = "what it shows"
+#   "robot"                  one of the icon names listed below
+# The chart is optional (chart_title to errors). Without the baseline lines it shows only my model; unit = "%" adds a sign.
+[featured]
+name = "Dengue Early Warning"
+link = "https://github.com/Danishiyan/dengue-early-warning"
+text = "Forecasts weekly dengue cases 1, 2 and 4 weeks ahead for Sri Lanka's 26 health areas. A weekly check retrains and redeploys it when new data passes validation."
+note = "Research demo: public case data arrives about 75 days late, so it is not a validated early-warning tool."
+tech = ["Python", "scikit-learn", "FastAPI", "Docker", "MLflow", "GitHub Actions"]
+picture = "map"
+chart_title = "Average error in cases per area per week"
+chart_note = "Average over 2021–2025. Lower is better."
+baseline = "Repeat the last count"
+model = "My model"
+block = 1                               # how much one block of a bar stands for
+errors = [
+  { label = "1 week", baseline = 11.3, model = 10.6 },
+  { label = "2 weeks", baseline = 13.0, model = 12.2 },
+  { label = "4 weeks", baseline = 17.1, model = 15.0 },
+]
+# How it runs, step by step (3 to 5 steps). Leave both lines out to show the tools instead. icon: the same small icons as above.
+flow_title = "How it keeps itself up to date"
+flow = [
+  { icon = "database", name = "Health data", note = "weekly cases from the Ministry of Health" },
+  { icon = "calendar", name = "Monday check", note = "GitHub Actions tests the new data" },
+  { icon = "chip", name = "Retrain", note = "scikit-learn, while Docker builds the image" },
+  { icon = "server", name = "FastAPI", note = "forecasts 1, 2 and 4 weeks ahead" },
+  { icon = "screen", name = "Dashboard", note = "live on Render, marks old data as stale" },
+]
+buttons = [
+  { words = "Live dashboard", icon = "play", link = "https://dengue-early-warning-lwgf.onrender.com/", main = true },
+  { words = "API docs", icon = "book", link = "https://dengue-early-warning-lwgf.onrender.com/docs" },
+  { words = "Code", icon = "code", link = "https://github.com/Danishiyan/dengue-early-warning" },
+]
+
+# The dengue map: on the big card and on the small screen in the room.
+[map]
+title = "Example forecast, week of 17 Aug 2026"
+
+[map.cases]
+Ampara = 14.4
+Anuradhapura = 42.8
+Badulla = 47.0
+Batticaloa = 28.0
+Colombo = 495.6
+Galle = 108.9
+Gampaha = 496.7
+Hambanthota = 57.7
+Jaffna = 16.9
+Kalmune = 39.7
+Kalutara = 138.1
+Kandy = 223.9
+Kegalle = 84.8
+Kilinochchi = 3.0
+Kurunegala = 72.8
+Mannar = 2.4
+Matale = 30.0
+Matara = 79.7
+Monaragala = 30.9
+Mullaitivu = 3.6
+NuwaraEliya = 27.9
+Polonnaruwa = 10.5
+Puttalam = 64.3
+Ratnapura = 73.4
+Trincomalee = 10.2
+Vavuniya = 6.8
+
+# The projects table, from top to bottom. **Two stars** make words bold.
+# icon: mosquito, letter, leopard, antenna, scales, sea, bin, robot, cloud, chart, chat, database, camera, brain, network,
+#       document, mic, eye, shield, heart, leaf, car, coin, cart, rocket, gear, bell, or auto
+# Optional lines: demo (live demo), docs (API docs), tag (small words under the name, such as "team of 6").
+# A real screenshot adds a card under "Live demos": screen, screen_words (what it shows) and short (one line under the picture);
+# screen_phone is a tall picture for phones. prepare_picture.py makes them.
+[[projects]]
+name = "Dengue Early Warning"
+icon = "mosquito"
+link = "https://github.com/Danishiyan/dengue-early-warning"
+demo = "https://dengue-early-warning-lwgf.onrender.com/"
+docs = "https://dengue-early-warning-lwgf.onrender.com/docs"
+text = "Forecasts weekly dengue cases 1, 2 and 4 weeks ahead for Sri Lanka's 26 health areas. **6.5%, 6.0% and 12.1% lower error** than repeating the last count. Research demo."
+short = "12.1% lower error than the baseline, 4 weeks ahead"
+screen = "pictures/live-dengue.jpg"
+screen_phone = "pictures/live-dengue-phone.jpg"
+screen_words = "a tile map of Sri Lanka with the forecast cases of 26 health areas, and a table for Colombo."
+tech = ["Python", "scikit-learn", "FastAPI", "Docker", "MLflow", "GitHub Actions", "Render"]
+
+[[projects]]
+name = "Letter Recognition"
+icon = "letter"
+link = "https://github.com/Danishiyan/letter-recognition-ml"
+text = "Recognises capital letters from 16 shape features. Cross-validation picked an SVM from 7 models (96.2%). **97.3% test accuracy**, a little optimistic: an earlier version used that set."
+tech = ["Python", "scikit-learn", "pandas"]
+
+[[projects]]
+name = "Ceylon Trails"
+icon = "leopard"
+link = "https://github.com/Danishiyan/ceylon-trails-safari-management"
+demo = "https://ceylon-trails.onrender.com/"
+tag = "team of 6"
+text = "Safari trip management system. **I built** the package catalogue and the booking backend, using the Observer pattern for cancellations."
+short = "Team of 6. I built the catalogue and booking backend"
+screen = "pictures/live-ceylon-trails.jpg"
+screen_phone = "pictures/live-ceylon-trails-phone.jpg"
+screen_words = "the start page with a leopard in Yala and the words: Where the leopard waits."
+tech = ["Java", "Spring Boot", "SQL Server", "PostgreSQL", "React", "Docker"]
+
+[[projects]]
+name = "Signal Lab"
+icon = "antenna"
+link = "https://github.com/Danishiyan/signal-forecast"
+demo = "https://danishiyan.github.io/signal-forecast/"
+text = "Forecasts wireless signal quality 0.5 ms ahead with an LSTM. **55% lower error** than repeating the last reading at 22.5 m/s, but 26% worse at 40 m/s. Simulated channels only."
+short = "55% lower error at 22.5 m/s, on simulated channels"
+screen = "pictures/live-signal-lab.jpg"
+screen_phone = "pictures/live-signal-lab-phone.jpg"
+screen_words = "a chart of eight signal readings with the forecast of the next one, 3.18 dB."
+tech = ["PyTorch", "NVIDIA Sionna", "FastAPI", "Docker", "JavaScript"]
+
+[[projects]]
+name = "OCEANWAVE"
+icon = "sea"
+link = "https://github.com/Danishiyan/oceanwave-tourism-platform"
+tag = "team of 6"
+text = "Tourism package customisation platform. My part was the package module: **I wrote its REST API** and first version, and teammates extended it (my commits: [IT25101436](https://github.com/IT25101436))."
+tech = ["Java", "Spring Boot", "JSP"]
+
+[[projects]]
+name = "Eco Bin"
+icon = "bin"
+link = "https://github.com/Danishiyan/eco-bin-smart-waste-segregation"
+tag = "team of 6"
+text = "Arduino bin that sorts metal, wet and dry waste with sensors, a stepper motor and a servo. **I co-wrote** the sensor and sorting code."
+tech = ["Arduino", "C++"]
+
+[[projects]]
+name = "ClausePath"
+icon = "scales"
+link = "https://github.com/Danishiyan/clausepath"
+demo = "https://clausepath.onrender.com/"
+docs = "https://clausepath.onrender.com/docs"
+tag = "in development"
+text = "Shows which selected rules of the EU AI Act and Sri Lanka's data-protection act apply to a product, with tasks. **Search by meaning (embeddings) beats keywords 53% to 30%** (hit@5, 30 unseen questions)."
+short = "Which EU and Sri Lankan AI rules apply to a product"
+screen = "pictures/live-clausepath.jpg"
+screen_phone = "pictures/live-clausepath-phone.jpg"
+screen_words = "a result page: AI Act Article 50(1) applies, with tasks for design, build, deploy and monitor."
+tech = ["Python", "FastAPI", "ONNX Runtime", "Pydantic", "Docker", "GitHub Actions", "Render"]
+
+# Only tools that a project above uses, or that are proven under [proof].
+[[tools]]
+name = "Machine learning"
+items = ["Python", "PyTorch", "scikit-learn", "pandas", "NumPy", "Matplotlib"]
+
+[[tools]]
+name = "Shipping models"
+items = ["FastAPI", "Docker", "GitHub Actions", "MLflow", "ONNX Runtime", "pytest"]
+
+[[tools]]
+name = "Cloud and data"
+items = ["Oracle Cloud (OCI)", "Render", "SQL"]
+
+[[tools]]
+name = "Backend and tools"
+items = ["Java", "Spring Boot", "Git"]
+
+[proof]
+NumPy = "dengue-early-warning and signal-forecast"
+Matplotlib = "dengue-early-warning, letter-recognition-ml and signal-forecast"
+pytest = "the tests in dengue-early-warning, letter-recognition-ml and clausepath"
+SQL = "Kaggle Advanced SQL; the databases of Ceylon Trails"
+"Oracle Cloud (OCI)" = "three Oracle certifications"
+Git = "every repository"
+
+# Add anything else as a section, with real things only. It stands above the certificates; before = "projects" (or another
+# name from the order in [style]) moves it. There are five kinds. To use one, remove its # signs and change the words.
+#
+# [[sections]]          # a title above lines of text with links
+# title = "Open source"
+# lines = ["**project name:** [what I fixed](https://github.com/owner/project/pull/1), merged in Jan 2027"]
+#
+# [[sections]]          # dates on a line; the date "Now" stands out
+# title = "My path"
+# timeline = [
+#   { date = "Jun 2025", text = "Started my degree at SLIIT" },
+#   { date = "Now", text = "Building ClausePath" },
+# ]
+#
+# [[sections]]          # points with small icons, the same icons as for the facts
+# title = "How I work"
+# points = [
+#   { icon = "star", text = "A short point." },
+#   { icon = "work", text = "Another point." },
+# ]
+#
+# [[sections]]          # what somebody wrote about me, with a link to read it there
+# title = "Recommendation"
+# quote = "The exact words."
+# by = "Name, role and company"
+# link = "https://www.linkedin.com/in/danishiyan-gj/details/recommendations/"
+#
+# [[sections]]          # a wide picture; prepare_picture.py makes it the right size
+# title = "Screenshot"
+# picture = "pictures/app.jpg"
+# picture_words = "What the picture shows, for people who cannot see it."
+# text = "One sentence below the picture."
+
+# Certificate cards for exams, strongest first. Each card also hangs a medal in the room.
+# badge: the official badge picture (leave it out to get a drawn medal).
+[[certificates]]
+title = "Agentic AI Foundations Associate"
+badge = "pictures/oracle-agentic-ai-foundations.png"
+short = "Agentic AI Foundations"
+full = "Oracle Agentic AI Certified Foundations Associate"
+issuer = "Oracle"
+date = "Dec 2026"
+link = "https://catalog-education.oracle.com/pls/certview/sharebadge?id=E2C1BDB40326323557DEA46A363BFFDB0B7710BBC37973DEA42730B7D0214B8C"
+
+[[certificates]]
+title = "OCI AI Foundations Associate"
+badge = "pictures/oracle-oci-ai-foundations.png"
+short = "OCI AI Foundations"
+full = "Oracle Cloud Infrastructure Certified AI Foundations Associate"
+issuer = "Oracle"
+date = "Nov 2026"
+link = "https://catalog-education.oracle.com/pls/certview/sharebadge?id=468F8DE7A1234359E05552E84DFB21A9AFF3ED5EBB6DB5D6CD6830CDB309239B"
+
+[[certificates]]
+title = "OCI Foundations Associate"
+badge = "pictures/oracle-oci-foundations.png"
+short = "OCI Foundations"
+full = "Oracle Cloud Infrastructure Certified Foundations Associate"
+issuer = "Oracle"
+date = "Nov 2026"
+link = "https://catalog-education.oracle.com/pls/certview/sharebadge?id=2D375EC53200F77E4187BF4B2472013226831B6AC0383752EAA716AFC565AE6E"
+
+# More certificates as text, strongest first.
+[[more_certificates]]
+full = "Building AI-Powered Search with MongoDB Vector Search"
+issuer = "MongoDB"
+date = "Dec 2026"
+link = "https://www.credly.com/badges/64d5122a-ac4f-4029-8e61-6ff800b54182"
+
+[[more_certificates]]
+full = "Time Series"
+issuer = "Kaggle"
+date = "Dec 2026"
+link = "https://www.kaggle.com/learn/certification/danishiyangj/time-series"
+
+[[more_certificates]]
+full = "Advanced SQL"
+issuer = "Kaggle"
+date = "Dec 2026"
+link = "https://www.kaggle.com/learn/certification/danishiyangj/advanced-sql"
+
+[[more_certificates]]
+full = "Intro to SQL"
+issuer = "Kaggle"
+date = "Nov 2026"
+link = "https://www.kaggle.com/learn/certification/danishiyangj/intro-to-sql"
+
+[[more_certificates]]
+full = "Model Context Protocol: Advanced Topics"
+issuer = "Anthropic (Claude Academy)"
+date = "Dec 2026"
+link = "https://academy.claude.com/verify/1246b8a2222ae57f3c5ddb603029f37a"
+
+[[more_certificates]]
+full = "Introduction to Model Context Protocol"
+issuer = "Anthropic (Claude Academy)"
+date = "Dec 2026"
+link = "https://academy.claude.com/verify/1ba2274697a8523d62540f3c88b0506e"
+
+[[more_certificates]]
+full = "Claude Code in Action"
+issuer = "Anthropic (Claude Academy)"
+date = "Dec 2026"
+link = "https://academy.claude.com/verify/3e5ea0dd40403e808b1bba81f219abe4"
+
+[room]
+# Real commit messages from my repositories. They scroll on the big screen.
+commits = [
+  "feat: search the law by meaning",
+  "feat: track experiments with MLflow",
+  "test: add API tests",
+  "fix: decide on unrounded MAE",
+  "feat: save best model with joblib",
+  "build: pin dependency versions",
+  "docs: add model card",
+  "feat: add predict script",
+  "chore: add ML project template",
+]
+# A free place on the wall for the next project: frame = "robot" (any icon name). Then add a line about it to objects.
+# What every object stands for (shown as a folded list near the end of the page).
+objects = [
+  ["The big screen", "real commit messages from my repositories, long ones shortened"],
+  ["The small screen", "my dengue forecast for Sri Lanka's 26 health areas; the brightest tiles have the most cases"],
+  ["The A and B blocks", "Letter Recognition"],
+  ["The leopard", "Ceylon Trails, the safari project (asleep at night, awake by day)"],
+  ["The antenna", "Signal Lab"],
+  ["The book with scales", "ClausePath"],
+  ["The wave picture", "OCEANWAVE"],
+  ["The bin with three slots", "Eco Bin: metal, wet and dry"],
+  ["The medals", "one for each certification exam I passed"],
+  ["The trophy", "Dean's List"],
+]

@@ -1,0 +1,28 @@
+name: Tests
+
+# Runs all test cases for every proposed change, and when the code changes. New words in profile.toml do not need them.
+on:
+  pull_request:
+  push:
+    branches: [main]
+    paths: ["profile-studio/**", "!profile-studio/profile.toml", "!profile-studio/auto.json", "!profile-studio/pictures/**", ".github/workflows/**"]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  tests:
+    name: All test cases
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          persist-credentials: false # these steps also run code from other people's proposals
+      - name: Get ready for the picture and browser cases
+        run: python3 -m pip install --quiet --break-system-packages pillow playwright
+      - name: Build
+        run: python3 profile-studio/build.py
+      - name: Test
+        run: python3 profile-studio/tests.py

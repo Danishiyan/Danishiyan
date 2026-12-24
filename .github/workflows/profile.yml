@@ -1,0 +1,50 @@
+name: Profile
+
+# Builds the page from its settings and saves it: after every push, and every morning after a robot has looked for news.
+on:
+  push:
+    branches: [main]
+  schedule:
+    - cron: "47 1 * * *" # every day, 07:17 in Sri Lanka
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: profile-${{ github.ref }}
+
+jobs:
+  page:
+    name: Build and save the page
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v5
+      - name: Look for news
+        id: tour
+        if: github.event_name != 'push'
+        run: |
+          python3 -m pip install --quiet --break-system-packages pillow || echo "::warning::No Pillow today, so a new photo has to wait."
+          python3 profile-studio/refresh.py
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+      - name: Build
+        run: python3 profile-studio/build.py
+      - name: Save what changed
+        run: |
+          git add README.md assets/pixel profile-studio
+          if git diff --cached --quiet; then echo "Nothing to save."; exit 0; fi
+          git -c user.name="github-actions[bot]" -c user.email="41898282+github-actions[bot]@users.noreply.github.com" \
+            commit -m "chore: refresh ${NEWS:-the page}"
+          git push origin "HEAD:$GITHUB_REF_NAME" || echo "::warning::The branch has moved on. The next run saves the page."
+        env:
+          NEWS: ${{ steps.tour.outputs.news }}
+      - name: Open every link on Mondays
+        if: github.event_name != 'push'
+        run: if [ "$(date +%u)" = 1 ]; then python3 profile-studio/check.py --links; fi
+      - name: Send me an email when a demo is gone
+        if: steps.tour.outputs.lost != ''
+        run: exit 1

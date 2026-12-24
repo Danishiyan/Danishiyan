@@ -72,28 +72,6 @@
 - **Kaggle:** [Time Series](https://www.kaggle.com/learn/certification/danishiyangj/time-series) (Dec 2026) · [Advanced SQL](https://www.kaggle.com/learn/certification/danishiyangj/advanced-sql) (Dec 2026) · [Intro to SQL](https://www.kaggle.com/learn/certification/danishiyangj/intro-to-sql) (Nov 2026)
 - **Anthropic (Claude Academy):** [Model Context Protocol: Advanced Topics](https://academy.claude.com/verify/1246b8a2222ae57f3c5ddb603029f37a) (Dec 2026) · [Introduction to Model Context Protocol](https://academy.claude.com/verify/1ba2274697a8523d62540f3c88b0506e) (Dec 2026) · [Claude Code in Action](https://academy.claude.com/verify/3e5ea0dd40403e808b1bba81f219abe4) (Dec 2026)
 
-<details>
-<summary><b>What&#x27;s in the room?</b></summary>
-<br>
-
-Every object stands for something real.
-
-| In the room | What it stands for |
-|---|---|
-| The big screen | real commit messages from my repositories, long ones shortened |
-| The small screen | my dengue forecast for Sri Lanka's 26 health areas; the brightest tiles have the most cases |
-| The A and B blocks | Letter Recognition |
-| The leopard | Ceylon Trails, the safari project (asleep at night, awake by day) |
-| The antenna | Signal Lab |
-| The book with scales | ClausePath |
-| The wave picture | OCEANWAVE |
-| The bin with three slots | Eco Bin: metal, wet and dry |
-| The medals | one for each certification exam I passed |
-| The trophy | Dean's List |
-| The window | Colombo, with the Lotus Tower |
-
-</details>
-
 **Email:** [jeyakumardanishiyan2004@gmail.com](mailto:jeyakumardanishiyan2004@gmail.com)
 
 **LinkedIn:** [linkedin.com/in/danishiyan-gj](https://www.linkedin.com/in/danishiyan-gj)

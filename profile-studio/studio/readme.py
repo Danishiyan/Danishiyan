@@ -224,9 +224,10 @@ def write(d):
                         "\n".join(f"- {plain(line)}" for line in s["lines"]) + "\n"]
         out += parts[name]
 
-    objects = [*d["room"]["objects"], ("The window", VIEWS[d["style"]["window"]][0])]
-    out.append(details("What's in the room?", "Every object stands for something real.\n\n| In the room | What it stands for |\n|---|---|\n"
-                       + "\n".join("| " + " | ".join(plain(words).replace("|", "\\|") for words in pair) + " |" for pair in objects)))
+    if d["room"].get("explain", True):
+        objects = [*d["room"]["objects"], ("The window", VIEWS[d["style"]["window"]][0])]
+        out.append(details("What's in the room?", "Every object stands for something real.\n\n| In the room | What it stands for |\n|---|---|\n"
+                           + "\n".join("| " + " | ".join(plain(words).replace("|", "\\|") for words in pair) + " |" for pair in objects)))
     out.append(f"**Email:** [{me['email']}](mailto:{me['email']})\n")          # an empty line between two lines keeps them apart
     out += [f"**{exact(b['name'])}:** [{re.sub('^https://(www[.])?', '', b['link']).rstrip('/')}]({b['link']})\n"
             for b in [dict(name="LinkedIn", link=me["linkedin"]), *me["links"]]]

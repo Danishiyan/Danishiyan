@@ -383,7 +383,8 @@ commits = [
   "chore: add ML project template",
 ]
 # A free place on the wall for the next project: frame = "robot" (any icon name). Then add a line about it to objects.
-# What every object stands for (shown as a folded list near the end of the page).
+# What every object stands for. With explain = true the page shows it near the end, as a folded list "What's in the room?".
+explain = false
 objects = [
   ["The big screen", "real commit messages from my repositories, long ones shortened"],
   ["The small screen", "my dengue forecast for Sri Lanka's 26 health areas; the brightest tiles have the most cases"],

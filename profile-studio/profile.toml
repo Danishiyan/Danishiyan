@@ -163,6 +163,20 @@ screen_words = "a tile map of Sri Lanka with the forecast cases of 26 health are
 tech = ["Python", "scikit-learn", "FastAPI", "Docker", "MLflow", "GitHub Actions", "Render"]
 
 [[projects]]
+name = "ClausePath"
+icon = "scales"
+link = "https://github.com/Danishiyan/clausepath"
+demo = "https://clausepath.onrender.com/"
+docs = "https://clausepath.onrender.com/docs"
+tag = "in development"
+text = "Shows which selected rules of the EU AI Act and Sri Lanka's data-protection act apply to a product, with tasks. **Search by meaning (embeddings) beats keywords 53% to 30%** (hit@5, 30 unseen questions)."
+short = "Which EU and Sri Lankan AI rules apply to a product"
+screen = "pictures/live-clausepath.jpg"
+screen_phone = "pictures/live-clausepath-phone.jpg"
+screen_words = "a result page: AI Act Article 50(1) applies, with tasks for design, build, deploy and monitor."
+tech = ["Python", "FastAPI", "ONNX Runtime", "Pydantic", "Docker", "GitHub Actions", "Render"]
+
+[[projects]]
 name = "Letter Recognition"
 icon = "letter"
 link = "https://github.com/Danishiyan/letter-recognition-ml"
@@ -209,20 +223,6 @@ link = "https://github.com/Danishiyan/eco-bin-smart-waste-segregation"
 tag = "team of 6"
 text = "Arduino bin that sorts metal, wet and dry waste with sensors, a stepper motor and a servo. **I co-wrote** the sensor and sorting code."
 tech = ["Arduino", "C++"]
-
-[[projects]]
-name = "ClausePath"
-icon = "scales"
-link = "https://github.com/Danishiyan/clausepath"
-demo = "https://clausepath.onrender.com/"
-docs = "https://clausepath.onrender.com/docs"
-tag = "in development"
-text = "Shows which selected rules of the EU AI Act and Sri Lanka's data-protection act apply to a product, with tasks. **Search by meaning (embeddings) beats keywords 53% to 30%** (hit@5, 30 unseen questions)."
-short = "Which EU and Sri Lankan AI rules apply to a product"
-screen = "pictures/live-clausepath.jpg"
-screen_phone = "pictures/live-clausepath-phone.jpg"
-screen_words = "a result page: AI Act Article 50(1) applies, with tasks for design, build, deploy and monitor."
-tech = ["Python", "FastAPI", "ONNX Runtime", "Pydantic", "Docker", "GitHub Actions", "Render"]
 
 # Only tools that a project above uses, or that are proven under [proof].
 [[tools]]

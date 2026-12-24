@@ -38,7 +38,7 @@ class Html(Case):
 
     def test_only_tags_that_github_keeps(self):
         self.assertLessEqual({tag for tag, _ in self.page.tags},
-                             {"div", "a", "picture", "source", "img", "table", "thead", "tbody", "tr", "th", "td", "b", "i", "br", "code", "details", "summary"})
+                             {"div", "a", "picture", "source", "img", "table", "thead", "tbody", "tr", "th", "td", "b", "i", "br", "p", "samp", "code", "details", "summary"})
         self.assertNotRegex(self.text, r"(?i)<[^>]+\s(style|class|onclick|onload)=")        # GitHub removes these
 
     def test_every_picture_has_its_versions(self):
@@ -70,6 +70,12 @@ class Html(Case):
         self.assertIn(f"\n**Email:** [{mail}](mailto:{mail})\n", self.text)
         shown = re.search(rf"\n\*\*LinkedIn:\*\* \[(\S+)\]\({re.escape(page)}\)\n", self.text)
         self.assertIn(shown and shown[1], page)
+
+    def test_the_address_stands_right_below_the_email_button(self):
+        """In a browser without an email app the button does nothing. The visitor then finds the address there and can copy it."""
+        lines = [line for line in self.text.splitlines() if line]
+        buttons = next(n for n, line in enumerate(lines) if "button-email" in line)
+        self.assertEqual(lines[buttons + 1], f'<p align="center"><samp>{self.settings["me"]["email"]}</samp></p>')
 
 
 class Table(Case):

@@ -44,7 +44,7 @@ body{{margin:0;padding:24px 0;background:{c['back']};color:{c['ink']};font:16px/
 main{{width:846px;max-width:calc(100% - 82px);margin:auto;word-wrap:break-word}} img{{max-width:100%;vertical-align:middle}} a{{color:{c['link']};text-underline-offset:.2rem}}
 table{{display:block;width:max-content;max-width:100%;overflow:auto;border-collapse:collapse;margin:0 0 16px}} td,th{{padding:6px 13px;border:1px solid {c['line']}}}
 tr{{border-top:1px solid {c['line']}}} tbody tr:nth-child(2n){{background:{c['stripe']}}} p,details{{margin:0 0 16px}} ul{{padding-left:2em;margin:0 0 16px}} li+li{{margin-top:.25em}}
-code{{padding:.2em .4em;font:85% ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;white-space:break-spaces;background:{c['chip']};border-radius:6px}}
+code,samp{{font:85% ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}} code{{padding:.2em .4em;white-space:break-spaces;background:{c['chip']};border-radius:6px}}
 </style><main>{body}</main>"""
 
 

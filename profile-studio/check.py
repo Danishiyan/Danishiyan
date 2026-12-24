@@ -16,7 +16,7 @@ import xml.etree.ElementTree as ET
 from pathlib import Path
 
 import form
-from studio import art, icons, letters, palette, readme, room
+from studio import art, icons, letters, palette, posters, readme, room
 from studio.cards import SECTIONS, is_file
 from studio.colour import contrast
 from studio.window import VIEWS
@@ -86,6 +86,7 @@ def prepare(d, news):
         s.setdefault("before", "certificates")
     d["style"] = {"colours": "lagoon", "look": "pixel", "font": "friendly", "window": "colombo", "order": list(readme.PARTS), **d.get("style", {})}
 
+    posters.paint(d["projects"])        # before demos leave the page, so that the others keep their colours
     auto = d.get("auto", {})
     if auto.get("commits") and news.get("commits"):
         d["room"]["commits"] = news["commits"]
@@ -196,14 +197,14 @@ def words(d):
     if out:
         return out
     for p in d["projects"]:
-        for line in [p.get("short", "")] + [p["name"]] * bool(p.get("screen")):     # these stand on the demo card
+        for line in [p.get(key, "") for key in ("short", "big", "big_words")] + [p["name"]] * bool(p.get("screen")):     # these stand on the demo card
             if unknown(line):
                 out.append(cannot_draw(line, unknown(line)))
     if is_file(f["picture"]):
         out += photo(f["picture"])
         if not f.get("picture_words"):
             out.append("Describe the screenshot on the big card for people who cannot see it: picture_words = \"The map page of my app.\"")
-    out += steps(f) + [problem for p in d["projects"] if p.get("screen") for problem in screen(p)]
+    out += steps(f) + [problem for p in d["projects"] if p.get("screen") for problem in screen(p)] + painted([p for p in d["projects"] if p.get("screen")])
     framed = d["room"].get("frame")
     if framed and not any("frame" in a.lower() for a, _ in d["room"]["objects"]):
         out.append("Say what the framed picture stands for: add [\"The framed picture\", \"...\"] to objects in [room].")
@@ -255,10 +256,23 @@ def screen(p):
     out = []
     if not p.get("demo"):
         out.append(f"\"{p['name']}\" has a screenshot but no demo. Add demo = \"https://...\", because its card opens the app.")
-    for line, why in (("short", "one line under the picture"), ("screen_words", "what the screenshot shows, for people who cannot see it")):
+    for line, why in (("big", "the number or word that stands huge on the card"), ("big_words", "what it means, in a few words"),
+                      ("short", "one line under the name"), ("screen_words", "what the screenshot shows, for people who cannot see it")):
         if not p.get(line):
             out.append(f"\"{p['name']}\" needs {line} = \"...\": {why}.")
     return out + photo(p["screen"]) + (photo(p["screen_phone"]) if p.get("screen_phone") else [])
+
+
+def painted(shown):
+    """Every demo card has its own colour, as long as there are enough of them."""
+    out = [f"\"{p['name']}\": there is no colour called \"{p['colour']}\". Choose one of: {', '.join(posters.COLOURS)}." for p in shown if p["colour"] not in posters.COLOURS]
+    used = [p["colour"] for p in shown]
+    if not out and len(shown) <= len(posters.COLOURS):
+        for name in dict.fromkeys(used):
+            if used.count(name) > 1:
+                same = " and ".join(f"\"{p['name']}\"" for p in shown if p["colour"] == name)
+                out.append(f"The demo cards of {same} have the same colour, {name}. Give each project its own colour; still free: {', '.join(c for c in posters.COLOURS if c not in used)}.")
+    return out
 
 
 def section(s):
@@ -277,8 +291,8 @@ def section(s):
 
 
 def says(text, number):
-    """Does the text contain this number, and not only a part of another one? "12.1%" does not say 2.1% or 1%."""
-    return re.search(r"(?<!\d)(?<!\d[.,])" + re.escape(number), text)
+    """Does the text contain this number, and not only a part of another one? "12.1%" does not say 2.1%, 1% or 12."""
+    return re.search(r"(?<!\d)(?<!\d[.,])" + re.escape(number) + r"(?!\d|[.,]\d)", text)
 
 
 def rules(d):
@@ -293,12 +307,16 @@ def rules(d):
         plain = re.sub(readme.LINK, r"\1", p["text"].replace("**", ""))
         if len(plain) > ROW:
             out.append(f"The text of \"{p['name']}\" has {len(plain)} letters. Keep it under {ROW}: problem, result, my part.")
-        for number in re.findall(r"\d[\d.,]*%", p.get("short", "")):
-            if not says(p["text"], number):
-                out.append(f"The short line of \"{p['name']}\" says {number}, but its text does not. "
+        poster = " ".join(p.get(line, "") for line in ("big", "big_words", "short"))
+        for number in dict.fromkeys(re.findall(r"\d+(?:[.,]\d+)*%?", poster)):
+            if not says(f"{p['text']} {p.get('tag', '')}", number):
+                out.append(f"The demo card of \"{p['name']}\" says {number}, but its text does not. "
                            "Check which one is right, and write the same number in both places.")
-        if re.search(r"\bteam", p.get("tag", ""), re.I) and not re.search(r"\b(I|[Mm]y)\b", p["text"]):
-            out.append(f"\"{p['name']}\" is a team project. Say what I did myself, for example \"I built the booking backend\".")
+        if re.search(r"\bteam", p.get("tag", ""), re.I):
+            if not re.search(r"\b(I|[Mm]y)\b", p["text"]):
+                out.append(f"\"{p['name']}\" is a team project. Say what I did myself, for example \"I built the booking backend\".")
+            if p.get("screen") and not re.search(r"\bteam", poster, re.I):
+                out.append(f"The demo card of \"{p['name']}\" does not say that a team built it. Write it in short or big_words, for example \"built by a team of 6\".")
         if not p["link"].lower().startswith(f"https://github.com/{me['github']}/".lower()):
             out.append(f"The link of \"{p['name']}\" should open the copy in my own account (github.com/{me['github']}/...).")
     proven = {t for p in d["projects"] for t in p["tech"]} | set(d.get("proof", {}))

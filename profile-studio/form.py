@@ -101,7 +101,7 @@ FORM = {
                  "buttons": [{"words": text, "icon": text, "link": link, "main?": switch}]},
     "map": {"title": text, "cases": dict.fromkeys(AREAS, cases)},
     "projects": [{"name": short(32), "icon": text, "link": link, "demo?": link, "docs?": link, "tag?": short(24), "text": text, "short?": text,
-                  "screen?": file, "screen_phone?": file, "screen_words?": text, "tech": [short(26)]}],
+                  "big?": short(9), "big_words?": short(48), "colour?": text, "screen?": file, "screen_phone?": file, "screen_words?": text, "tech": [short(26)]}],
     "tools?": [{"name": text, "items": [text]}],
     "proof?": {ANY: text},
     "sections?": [{"title": text, "before?": text, "lines?": [text], "timeline?": [{"date": text, "text": text}], "points?": [{"icon": text, "text": text}],

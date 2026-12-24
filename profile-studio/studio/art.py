@@ -115,15 +115,15 @@ class Art:
             out += f'<path fill="{fill}" d="{outline(x, y, w, h, step, corners, inside=2 if pixel else 1.5)}"/>'
         self.add(f'<g shape-rendering="crispEdges">{out}</g>' if pixel else out)
 
-    def photo(self, path, x, y, w, h, step=0):
-        """A real picture from a file, stored inside the drawing. It fills the box; with `step` the box gets the
-        corners of the look and anything that sticks out is cut off, without it the whole picture stays visible."""
+    def photo(self, path, x, y, w, h, step=0, cut=False):
+        """A real picture from a file, stored inside the drawing. The whole picture stays visible. With `step` it fills the box,
+        which gets the corners of the look, and anything that sticks out is cut off. `cut` does the same without corners, from the top."""
         data = load(path)
-        clip, fit = "", "meet"
+        clip, fit = "", "xMidYMin slice" if cut else "xMidYMid meet"
         if step:
-            fit, clip = "slice", ' clip-path="url(#photo)"'
+            fit, clip = "xMidYMid slice", ' clip-path="url(#photo)"'
             self.add(f'<clipPath id="photo"><path d="{outline(x, y, w, h, step, self.p["corners"])}"/></clipPath>')
-        self.add(f'<image x="{x}" y="{y}" width="{w}" height="{h}" preserveAspectRatio="xMidYMid {fit}"{clip} '
+        self.add(f'<image x="{x}" y="{y}" width="{w}" height="{h}" preserveAspectRatio="{fit}"{clip} '
                  f'href="data:image/{photo_kind(data)};base64,{base64.b64encode(data).decode()}"/>')
 
     # ---- finish ---------------------------------------------------------

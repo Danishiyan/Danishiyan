@@ -147,8 +147,14 @@ Vavuniya = 6.8
 # icon: mosquito, letter, leopard, antenna, scales, sea, bin, robot, cloud, chart, chat, database, camera, brain, network,
 #       document, mic, eye, shield, heart, leaf, car, coin, cart, rocket, gear, bell, or auto
 # Optional lines: demo (live demo), docs (API docs), tag (small words under the name, such as "team of 6").
-# A real screenshot adds a card under "Live demos": screen, screen_words (what it shows) and short (one line under the picture);
-# screen_phone is a tall picture for phones. prepare_picture.py makes them.
+# These lines add a card under "Live demos". Every number on it must also be in the text or the tag:
+#   big            the huge number or word, up to 9 letters
+#   big_words      what it means, up to 48 letters
+#   short          one line under the name
+#   screen         the part of the app that says the most; prepare_picture.py demo makes it
+#   screen_phone   the same for phones; prepare_picture.py phone makes it
+#   screen_words   what the picture shows, for people who cannot see it
+#   colour         amber, blue, green, violet, red, teal, pink or slate: each project its own; without this line it gets a free one
 [[projects]]
 name = "Dengue Early Warning"
 icon = "mosquito"
@@ -156,10 +162,13 @@ link = "https://github.com/Danishiyan/dengue-early-warning"
 demo = "https://dengue-early-warning-lwgf.onrender.com/"
 docs = "https://dengue-early-warning-lwgf.onrender.com/docs"
 text = "Forecasts weekly dengue cases 1, 2 and 4 weeks ahead for Sri Lanka's 26 health areas. **6.5%, 6.0% and 12.1% lower error** than repeating the last count. Research demo."
-short = "12.1% lower error than the baseline, 4 weeks ahead"
+big = "−12.1%"
+big_words = "error, 4 weeks ahead, against the baseline"
+short = "Weekly forecasts for Sri Lanka's 26 health areas"
+colour = "amber"
 screen = "pictures/live-dengue.jpg"
 screen_phone = "pictures/live-dengue-phone.jpg"
-screen_words = "a tile map of Sri Lanka with the forecast cases of 26 health areas, and a table for Colombo."
+screen_words = "part of a tile map of Sri Lanka with the forecast cases of each health area, most of them in Gampaha (497) and Colombo (496)."
 tech = ["Python", "scikit-learn", "FastAPI", "Docker", "MLflow", "GitHub Actions", "Render"]
 
 [[projects]]
@@ -169,11 +178,14 @@ link = "https://github.com/Danishiyan/clausepath"
 demo = "https://clausepath.onrender.com/"
 docs = "https://clausepath.onrender.com/docs"
 tag = "in development"
-text = "Shows which selected rules of the EU AI Act and Sri Lanka's data-protection act apply to a product, with tasks. **Search by meaning (embeddings) beats keywords 53% to 30%** (hit@5, 30 unseen questions)."
-short = "Which EU and Sri Lankan AI rules apply to a product"
+text = "22 questions show which selected rules of 2 laws (EU AI Act, Sri Lanka's data-protection act) apply to a product. **Search by meaning (embeddings) beats keywords 53% to 30%** (hit@5, 30 unseen questions)."
+big = "2 laws"
+big_words = "22 questions show which rules apply"
+short = "EU AI Act and Sri Lanka's data-protection act"
+colour = "blue"
 screen = "pictures/live-clausepath.jpg"
 screen_phone = "pictures/live-clausepath-phone.jpg"
-screen_words = "a result page: AI Act Article 50(1) applies, with tasks for design, build, deploy and monitor."
+screen_words = "a result: the rule to tell people that they are interacting with an AI system applies, AI Act Article 50(1)."
 tech = ["Python", "FastAPI", "ONNX Runtime", "Pydantic", "Docker", "GitHub Actions", "Render"]
 
 [[projects]]
@@ -190,7 +202,10 @@ link = "https://github.com/Danishiyan/ceylon-trails-safari-management"
 demo = "https://ceylon-trails.onrender.com/"
 tag = "team of 6"
 text = "Safari trip management system. **I built** the package catalogue and the booking backend, using the Observer pattern for cancellations."
-short = "Team of 6. I built the catalogue and booking backend"
+big = "Safari"
+big_words = "booking platform, built by a team of 6"
+short = "I built the catalogue and booking backend"
+colour = "green"
 screen = "pictures/live-ceylon-trails.jpg"
 screen_phone = "pictures/live-ceylon-trails-phone.jpg"
 screen_words = "the start page with a leopard in Yala and the words: Where the leopard waits."
@@ -202,10 +217,13 @@ icon = "antenna"
 link = "https://github.com/Danishiyan/signal-forecast"
 demo = "https://danishiyan.github.io/signal-forecast/"
 text = "Forecasts wireless signal quality 0.5 ms ahead with an LSTM. **55% lower error** than repeating the last reading at 22.5 m/s, but 26% worse at 40 m/s. Simulated channels only."
-short = "55% lower error at 22.5 m/s, on simulated channels"
+big = "−55%"
+big_words = "error at 22.5 m/s, on simulated channels"
+short = "An LSTM forecasts the signal 0.5 ms ahead"
+colour = "violet"
 screen = "pictures/live-signal-lab.jpg"
 screen_phone = "pictures/live-signal-lab-phone.jpg"
-screen_words = "a chart of eight signal readings with the forecast of the next one, 3.18 dB."
+screen_words = "the newest signal readings as a chart, with the forecast of the next one: 3.18 dB."
 tech = ["PyTorch", "NVIDIA Sionna", "FastAPI", "Docker", "JavaScript"]
 
 [[projects]]

@@ -375,43 +375,6 @@ def tools(p, groups, phone=False):
     return finish(a, y - (16 if phone else 20), phone)
 
 
-# --------------------------------------------------------------------------- live demos
-def demo(p, item, place, across, phone=False):
-    """A real screenshot of a running app in a browser window. The whole card opens the app."""
-    if phone:
-        a = Art(PHONE // 2 if across == 2 else PHONE, 282, p)
-        a.panel(M, M, a.w - 2 * M, 276, p["card"], p["line"])
-        x, w = M + 8, a.w - 2 * M - 16
-        a.panel(x - 1, M + 7, w + 2, 182, p["line"], step=2)
-        a.photo(item.get("screen_phone" if across == 2 else "screen") or item["screen"], x, M + 8, w, 180, 2)
-        lamp(a, x + 1, M + 203, p["good"])
-        y = a.para(x + 14, M + 207.5, item["name"], p["ink"], w - 14, "bold", 12.5, 15)
-        a.para(x, y + 3, item["short"], p["soft"], w, "body", 11, 14)
-        return a
-    a = Art(WIDE // across, 342 if across == 2 else 292, p)
-    x, w = ((3, 9)[place], 411) if across == 2 else (3, 840)
-    a.panel(x, M, w, a.h - 2 * M, p["card"], p["line"])
-    for i in range(3):                      # the bar of the window
-        a.panel(x + 14 + i * 13, M + 13, 8, 8, p["line"], step=1)
-    host = item["demo"].split("://")[1].split("/")[0]
-    a.text(x + 60, M + 21, host, p["soft"], "mono", 10.5)
-    a.panel(x + 9, M + 33, 393, 237, p["line"])
-    a.photo(item["screen"], x + 10, M + 34, 391, 235, 4)
-    if across == 2:
-        left, y = x + 14, M + 296
-        a.text(x + w - 14, y, "Live", p["good"], "bold", 13, "end")
-        lamp(a, x + w - 14 - letters.width("Live", "bold", 13) - 15, y - 4.5, p["good"])
-        a.text(left, y, item["name"], p["ink"], "bold", 17)
-        a.para(left, y + 22, item["short"], p["soft"], w - 28, "body", 13.5, 18)
-        return a
-    left, room = x + 430, w - 460           # one card alone: the words stand next to the picture
-    a.text(left, M + 100, item["name"], p["ink"], "bold", 24)
-    end = a.para(left, M + 128, item["short"], p["soft"], room, "body", 15, 22)
-    lamp(a, left + 1, end + 1, p["good"])
-    a.text(left + 16, end + 5.5, "Live", p["good"], "bold", 14)
-    return a
-
-
 # --------------------------------------------------------------------------- certificates
 def rows_of(n):
     """How many certificate cards stand in each row: never one card alone below others."""

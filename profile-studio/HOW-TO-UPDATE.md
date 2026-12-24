@@ -82,6 +82,8 @@ Then change one word under `[style]`:
 
 Every combination works in dark and light mode and on phones. The text in the projects table always has GitHub's own font.
 
+The cards under "Live demos" have the colour of their project, in every theme. A new colour for them is a line in `studio/posters.py`.
+
 A new colour theme is a block in `studio/themes.py`. A new project icon is a drawing made of text in `studio/sprites.py` and one line in `studio/icons.py`.
 
 ## What to change
@@ -90,8 +92,8 @@ A new colour theme is a block in `studio/themes.py`. A new project icon is a dra
 |---|---|
 | a new project | copy a `[[projects]]` block to its place in the order; `icon` is a name from the list, or `"auto"` |
 | a project goes live | add `demo = "https://…"` (and `docs` for API docs) |
-| a live project gets its card under "Live demos" | `screen`, `screen_phone`, `screen_words` and `short`; `prepare_picture.py demo` and `phone` make the pictures |
-| new results | the row of the project, its `short` line and, if it is on the big card, `[featured]` |
+| a live project gets its card under "Live demos" | `big` (one huge number or word), `big_words` (what it means), `short` (one line under the name), `screen`, `screen_phone` and `screen_words`; `colour` if I want a certain one. `prepare_picture.py demo` and `phone` cut out the part of the app that says the most |
+| new results | the row of the project, its demo card (`big`, `big_words`, `short`) and, if it is on the big card, `[featured]` |
 | another project deserves the big card | `[featured]`: the chart and the steps are optional, and the picture can be a real screenshot |
 | I start something new | the `bolt` line under `facts` |
 | I found an internship | `status` (or leave it out), and a fact with `icon = "work"` |
@@ -108,11 +110,11 @@ GitHub itself shows my round photo, name, bio, pins and the green contribution g
 
 ## Rules the build enforces
 
-- A percentage on the results strip must also be in the projects table, and one on a demo card in the text of its project, so numbers never disagree.
+- A percentage on the results strip must also be in the projects table, and every number on a demo card in the text or the tag of its project, so numbers never disagree.
 - The title of the map contains a date like "week of 17 Aug 2026" as long as the robot refreshes the map, because it writes the new date there.
-- A team project must say what I did myself, and link to the copy in my account.
+- A team project must say what I did myself, and link to the copy in my account. Its demo card says that a team built it.
 - Every tool needs proof.
-- A screenshot needs a running demo and a description.
+- A demo card needs a running demo, one huge number or word with its meaning, a line under the name, and a description of its picture. Every project has its own colour.
 - A quote needs a link to the place where it can be read.
 - Certificates show only the month they were issued.
 - Rows stay short: at most 200 letters.
@@ -147,6 +149,7 @@ A new rule goes into `rules()` in `check.py`, a new kind of line into `FORM` in 
 | `studio/room.py`, `studio/things.py`, `studio/window.py` | the room, the things in it, and its window |
 | `studio/canvas.py` | a grid of pixels for everything that moves; joins neighbours of one colour into rectangles, so files stay small |
 | `studio/art.py`, `studio/cards.py` | one finished picture, and the cards under the room |
+| `studio/posters.py` | the cards under "Live demos": one huge number, what it means, and the real app in its window |
 | `studio/sprites.py`, `studio/icons.py`, `studio/logos.py` | my drawings written as text, the small icons, and the logos of tools |
 | `studio/letters.py`, `studio/fonts` | the shapes of the letters, so text looks the same on every device |
 | `studio/readme.py` | the projects table and the HTML that GitHub allows in a README |

@@ -14,7 +14,7 @@ import argparse
 import hashlib
 from pathlib import Path
 
-from studio import cards, choices, letters, preview, readme, room
+from studio import cards, choices, letters, posters, preview, readme, room
 from studio.palette import moods
 
 HERE = Path(__file__).resolve().parent
@@ -66,7 +66,7 @@ def pictures(d):
     if "demos" in order and readme.live(d):
         three("heading-demos", "Live demos", lambda p, phone: cards.heading(p, "Live demos", readme.WAITING, phone))
         for item, place, across in readme.demo_rows(readme.live(d)):
-            three("demo-" + readme.slug(item["name"]), item["name"], lambda p, phone: cards.demo(p, item, place, across, phone))
+            three("demo-" + readme.slug(item["name"]), item["name"], lambda p, phone: posters.demo(p, item, place, across, phone))
     buttons = [dict(words="LinkedIn", icon="linkedin", main=True), dict(words="Email", icon="mail"),
                *(dict(words=b["name"], icon=b["icon"]) for b in me["links"]), *(f["buttons"] if "featured" in order else [])]
     for b in buttons:

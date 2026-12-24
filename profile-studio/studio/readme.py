@@ -196,7 +196,7 @@ def write(d):
                   # In a browser without an email app the button does nothing. So the address stands here to be copied.
                   f'<p align="center"><samp>{me["email"]}</samp></p>\n'],
         "demos": [card(repos, "heading-demos", f"Live demos. {WAITING}"),
-                  row(*(link(p["demo"], picture("demo-" + slug(p["name"]), f"{p['name']}, live demo. {p['short']}. Screenshot: {p['screen_words']}",
+                  row(*(link(p["demo"], picture("demo-" + slug(p["name"]), f"{p['name']}, live demo. {p['big']}: {p['big_words']}. {p['short']}. Screenshot: {p['screen_words']}",
                                                 "100%" if across == 1 else "49.9%")) for p, _, across in demo_rows(live(d))))] if live(d) else [],
         "tools": [card(repos, "tools", "Tech stack. " + " ".join(f"{g['name']}: {', '.join(g['items'])}." for g in d["tools"]))],
         "results": [card(repos, "results", "Results. " + " ".join(

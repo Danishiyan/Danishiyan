@@ -2,9 +2,13 @@
 
     python3 profile-studio/prepare_picture.py photo  ~/Downloads/me.jpg              my photo, cut to a square
     python3 profile-studio/prepare_picture.py badge  ~/Downloads/badge.png  aws-ai   an official badge, without the box around it
-    python3 profile-studio/prepare_picture.py demo   ~/Downloads/app.png    app      a wide screenshot for a card under "Live demos"
-    python3 profile-studio/prepare_picture.py phone  ~/Downloads/app.png    app      a tall screenshot for the same card on phones
+    python3 profile-studio/prepare_picture.py demo   ~/Downloads/app.png    app      the window on a card under "Live demos"
+    python3 profile-studio/prepare_picture.py phone  ~/Downloads/app.png    app      the same window on phones
     python3 profile-studio/prepare_picture.py screen ~/Downloads/app.png    app      a screenshot for the big card or a section
+
+demo and phone take the top of the screenshot. Choose the part that says the most with three more numbers, left,top,width:
+
+    python3 profile-studio/prepare_picture.py demo   ~/Downloads/app.png    app  40,1139,1132
 
 It needs a package:  python3 -m pip install pillow
 """
@@ -20,6 +24,7 @@ except ImportError:
 
 PICTURES = Path(__file__).resolve().parent / "pictures"
 LIMIT = 150 * 1024      # the same limit as in check.py
+WINDOW = {"demo": (742, 294), "phone": (360, 308)}      # the browser windows under "Live demos", with at least two pixels for each one on the page
 
 
 def opened(file):
@@ -92,14 +97,26 @@ def screen(im, name):
 
 def demo(im, name):
     file = PICTURES / f"live-{name}.jpg"
-    small_jpg(ImageOps.fit(solid(im), (782, 470), Image.LANCZOS, centering=(0.5, 0)), file)         # the top of the page
-    return file, f'screen = "pictures/{file.name}"\nscreen_words = "Write here what the screenshot shows."\nshort = "One line: the result or my part."'
+    small_jpg(ImageOps.fit(solid(im), WINDOW["demo"], Image.LANCZOS, centering=(0.5, 0)), file)         # the top of the page
+    return file, (f'screen = "pictures/{file.name}"\nscreen_words = "Write here what the screenshot shows."\nshort = "One line under the name."\n'
+                  'big = "Number"\nbig_words = "what it means, in a few words"')
 
 
 def phone(im, name):
     file = PICTURES / f"live-{name}-phone.jpg"
-    small_jpg(ImageOps.fit(solid(im), (360, 453), Image.LANCZOS, centering=(0.5, 0)), file)
+    small_jpg(ImageOps.fit(solid(im), WINDOW["phone"], Image.LANCZOS, centering=(0.5, 0)), file)
     return file, f'screen_phone = "pictures/{file.name}"'
+
+
+def part(im, words, shape):
+    """The part of a screenshot that says the most. Its height follows from the shape of the window."""
+    numbers = re.fullmatch(r"\s*(\d+)\s*,\s*(\d+)\s*,\s*(\d+)\s*", words)
+    if numbers:
+        left, top, wide = map(int, numbers.groups())
+        tall = round(wide * shape[1] / shape[0])
+        if wide and left + wide <= im.width and top + tall <= im.height:
+            return im.crop((left, top, left + wide, top + tall))
+    sys.exit(f"Write the part as left,top,width in pixels, for example 0,0,{im.width}. It must lie inside the picture, which has {im.width} x {im.height}.")
 
 
 def main(words):
@@ -113,6 +130,8 @@ def main(words):
         sys.exit(f"There is no file {file}.")
     except OSError:
         sys.exit(f"{file.name} is not a picture that this tool can read. A HEIC photo from an iPhone must be saved as JPG first.")
+    if words[0] in WINDOW and len(words) > 3:
+        picture = part(picture, words[3], WINDOW[words[0]])
     name = re.sub("[^a-z0-9]+", "-", "".join(words[2:3]).lower()).strip("-") or "picture"
     saved, line = kinds[words[0]](picture, name)
     print(f"Saved {saved} ({saved.stat().st_size / 1024:.0f} KB). The line for profile.toml:\n\n{line}")
